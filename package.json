@@ -1,0 +1,17 @@
+{
+  "name": "moviematch-part1",
+  "version": "1.0.0",
+  "description": "MovieMatch Part 1: MovieLens data, movie database and movie routes",
+  "main": "server.js",
+  "scripts": {
+    "import": "node import.js",
+    "check": "node check.js",
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "csv-parse": "^7.0.3",
+    "express": "^5.3.0"
+  }
+}
