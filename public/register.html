@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMatch | Create Account</title>
+
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="auth-nav">
+    <a href="/" class="logo">Movie<span>Match</span></a>
+    <a href="/" class="back-home">← Back to Home</a>
+  </nav>
+
+  <!-- REGISTRATION FORM -->
+  <main class="auth-container">
+
+    <div class="auth-card">
+
+      <div class="auth-heading">
+        <h1>Create Account</h1>
+        <p>Join MovieMatch and discover movies you'll love.</p>
+      </div>
+
+      <form id="register-form">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+            required
+          >
+        </div>
+
+        <p id="register-message" class="auth-message"></p>
+
+        <button type="submit" class="auth-button">
+          Create Account
+        </button>
+
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="/login.html">Log in</a>
+      </p>
+
+    </div>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+
+</body>
+</html>
