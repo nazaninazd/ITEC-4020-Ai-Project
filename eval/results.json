@@ -1,0 +1,6004 @@
+{
+ "createdAt": "2026-12-08T16:22:56.938Z",
+ "provider": "openai",
+ "model": "gemini-3.5-flash-lite",
+ "isMock": false,
+ "testSet": {
+  "file": "eval/testset.json",
+  "source": "MovieLens ml-latest-small (moviematch.db)",
+  "selection": "60 MovieLens users with 40-400 ratings and at least 3 labels, spread evenly over 341 eligible users",
+  "split": "each user's ratings sorted by time: oldest 80% = history shown to the model, newest 20% hidden",
+  "label": "a hidden movie the user rated 4 stars or higher",
+  "usersInFile": 60,
+  "labelsInFile": 945,
+  "usersUsedInThisRun": 60
+ },
+ "summary": {
+  "k": 10,
+  "usersEvaluated": 60,
+  "usersSucceeded": 57,
+  "usersFailed": 3,
+  "labelsEvaluated": 912,
+  "methods": [
+   {
+    "method": "AI (gemini-3.5-flash-lite)",
+    "precisionAtK": 0.1193,
+    "recallAtK": 0.0891,
+    "totalHits": 68,
+    "usersWithAHit": 31
+   },
+   {
+    "method": "Popular in your genres (no AI)",
+    "precisionAtK": 0.0561,
+    "recallAtK": 0.0459,
+    "totalHits": 32,
+    "usersWithAHit": 23
+   },
+   {
+    "method": "Most popular overall (no AI)",
+    "precisionAtK": 0.0561,
+    "recallAtK": 0.0468,
+    "totalHits": 32,
+    "usersWithAHit": 21
+   }
+  ],
+  "hallucination": {
+   "itemsReturned": 570,
+   "itemsHallucinated": 0,
+   "itemRate": 0,
+   "responsesWithHallucination": 0,
+   "responseRate": 0,
+   "otherInvalidItems": 1
+  },
+  "latencyMs": {
+   "mean": 10207,
+   "p50": 8479,
+   "p95": 21838
+  },
+  "tokens": {
+   "meanInput": 2892,
+   "meanOutput": 585
+  },
+  "costPer100RequestsUsd": 0,
+  "pricesUsed": {
+   "inputPerMillionTokens": 0,
+   "outputPerMillionTokens": 0
+  },
+  "meanCandidateCoverage": 0.2129
+ },
+ "examples": {
+  "hallucinations": [
+   {
+    "movieId": 318,
+    "title": "Shawshank Redemption, The (1994)",
+    "reason": "Already in your top ratings, this is just a reminder of your excellent taste in classic dramas.",
+    "problem": "already rated by the user",
+    "dbTitle": "Shawshank Redemption, The",
+    "userId": 88
+   }
+  ],
+  "misses": [
+   {
+    "userId": 8,
+    "aiPicks": [
+     "Matrix, The (1999)",
+     "Fight Club (1999)",
+     "Sixth Sense, The (1999)",
+     "Godfather, The (1972)",
+     "Saving Private Ryan (1998)"
+    ],
+    "userActuallyLiked": [
+     "Four Weddings and a Funeral (1994)",
+     "Jumanji (1995)",
+     "American President, The (1995)",
+     "Nine Months (1995)"
+    ]
+   },
+   {
+    "userId": 59,
+    "aiPicks": [
+     "Usual Suspects, The (1995)",
+     "Pulp Fiction (1994)",
+     "Seven (a.k.a. Se7en) (1995)",
+     "Fugitive, The (1993)",
+     "Sixth Sense, The (1999)"
+    ],
+    "userActuallyLiked": [
+     "Manhattan (1979)",
+     "Graduate, The (1967)",
+     "Strictly Ballroom (1992)",
+     "Crying Game, The (1992)",
+     "Dangerous Liaisons (1988)"
+    ]
+   }
+  ],
+  "hit": {
+   "userId": 266,
+   "hits": [
+    {
+     "title": "Pulp Fiction (1994)",
+     "reason": "You will enjoy this crime thriller because you loved highly rated crime dramas like Casino and Donnie Brasco."
+    },
+    {
+     "title": "Fargo (1996)",
+     "reason": "Your love for dark, acclaimed comedy-dramas and crime films like Trainspotting and Raising Arizona makes this an ideal match."
+    },
+    {
+     "title": "Goodfellas (1990)",
+     "reason": "Your appreciation for intense crime and drama films like Casino and The Untouchables guarantees you will love this."
+    },
+    {
+     "title": "Big Lebowski, The (1998)",
+     "reason": "Since you enjoyed cult comedy classics like Heathers and Raising Arizona, this quirky comedy is right up your alley."
+    },
+    {
+     "title": "Rock, The (1996)",
+     "reason": "You loved action-packed thrillers like Hunt for Red October and Ronin, making this explosive adventure a great choice."
+    }
+   ]
+  }
+ },
+ "perUser": [
+  {
+   "userId": 1,
+   "historyCount": 185,
+   "hiddenCount": 39,
+   "candidateCoverage": 0.1282,
+   "popular": {
+    "hits": 4,
+    "precision": 0.4,
+    "recall": 0.10256410256410256
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.02564102564102564
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.02564102564102564
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 6652,
+   "inputTokens": 2930,
+   "outputTokens": 588,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "You love intense Crime and Drama films like American History X.",
+     "hit": true
+    },
+    {
+     "id": 4993,
+     "title": "Lord of the Rings: The Fellowship of the Ring, The",
+     "year": 2001,
+     "reason": "Since you enjoyed The Lord of the Rings (1978), you will appreciate this epic fantasy adventure.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Your high ratings for classic Animation and Musical favorites like Pinocchio make this a great choice.",
+     "hit": false
+    },
+    {
+     "id": 364,
+     "title": "Lion King, The",
+     "year": 1994,
+     "reason": "Fits your preference for beloved Animation, Children, and Musical films like The Jungle Book.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combines your love for Crime and Thriller movies like Goodfellas and The Usual Suspects.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Matches your taste for high-stakes Thriller and Crime features like Reservoir Dogs.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "A thrilling Crime and Mystery movie that aligns with your love for L.A. Confidential.",
+     "hit": false
+    },
+    {
+     "id": 6377,
+     "title": "Finding Nemo",
+     "year": 2003,
+     "reason": "You enjoy Animation and Children's classics like The Rescuers and Dumbo.",
+     "hit": false
+    },
+    {
+     "id": 293,
+     "title": "Léon: The Professional (a.k.a. The Professional) (Léon)",
+     "year": 1994,
+     "reason": "Extends your appreciation for gritty Crime and Drama films like Fargo.",
+     "hit": false
+    },
+    {
+     "id": 8961,
+     "title": "Incredibles, The",
+     "year": 2004,
+     "reason": "Blends Animation and Action genres in a way that matches your fondness for The Iron Giant.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 8,
+   "historyCount": 37,
+   "hiddenCount": 4,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 7681,
+   "inputTokens": 2566,
+   "outputTokens": 623,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Since you loved thrillers like Jurassic Park and Speed, this sci-fi action masterpiece will keep you on the edge of your seat.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Given your high ratings for crime and thriller films like Seven and Pulp Fiction, this psychological drama is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Your appreciation for mystery and thriller movies like The Usual Suspects and Seven makes this suspenseful film a natural choice.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Since you rated crime dramas like The Shawshank Redemption so highly, this classic crime epic should be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Your love for Schindler's List suggests you will deeply appreciate this powerful and intense war drama.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Given your affinity for intricate mystery and thriller films like The Usual Suspects, this unique puzzle of a movie will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "You enjoyed crime thrillers like Get Shorty and Pulp Fiction, making this dark comedic crime drama a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Since you liked action-packed thrillers like True Lies and Speed, this iconic action movie is a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 1610,
+     "title": "Hunt for Red October, The",
+     "year": 1990,
+     "reason": "Your positive ratings for suspenseful action thrillers like Apollo 13 and The Net align well with this classic submarine thriller.",
+     "hit": false
+    },
+    {
+     "id": 3147,
+     "title": "Green Mile, The",
+     "year": 1999,
+     "reason": "Given your top ratings for emotional dramas like The Shawshank Redemption, this compelling adaptation will resonate with you.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 20,
+   "historyCount": 193,
+   "hiddenCount": 26,
+   "candidateCoverage": 0.0769,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.07692307692307693
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 3705,
+   "inputTokens": 3000,
+   "outputTokens": 643,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1,
+     "title": "Toy Story",
+     "year": 1995,
+     "reason": "Since you loved Toy Story 2 and other animated adventures like Shrek, this pioneering classic is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 6377,
+     "title": "Finding Nemo",
+     "year": 2003,
+     "reason": "Given your high ratings for animated children's adventures like Ice Age and The Lion King, you will adore this.",
+     "hit": false
+    },
+    {
+     "id": 8961,
+     "title": "Incredibles, The",
+     "year": 2004,
+     "reason": "This clever animated adventure aligns perfectly with your love for top-tier family films like Shrek and Toy Story 2.",
+     "hit": false
+    },
+    {
+     "id": 8360,
+     "title": "Shrek 2",
+     "year": 2004,
+     "reason": "Since you thoroughly enjoyed Shrek, the musical and comedic sequel will be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "This whimsical fantasy adventure matches the playful, imaginative tone of movies like The Goonies and The Wizard of Oz.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "Combining supernatural fantasy with great comedy, this fits your fondness for lighthearted classics like Willy Wonka & the Chocolate Factory.",
+     "hit": false
+    },
+    {
+     "id": 2700,
+     "title": "South Park: Bigger, Longer and Uncut",
+     "year": 1999,
+     "reason": "Your love for animated features paired with musical elements makes this satirical comedy a fun fit.",
+     "hit": true
+    },
+    {
+     "id": 2987,
+     "title": "Who Framed Roger Rabbit?",
+     "year": 1988,
+     "reason": "This brilliant mix of animation, fantasy, and comedy matches your enthusiasm for inventive family-friendly hits.",
+     "hit": true
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "An iconic adventure and comedy hybrid that shares the entertaining energy of your favorite 80s films like The Goonies.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "This grand fantasy adventure mirrors the thrilling, fun-filled spirit of The Lord of the Rings trilogy you rated so highly.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 31,
+   "historyCount": 40,
+   "hiddenCount": 5,
+   "candidateCoverage": 0.2,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 5679,
+   "inputTokens": 2921,
+   "outputTokens": 484,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "You loved Star Wars: Episode V - The Empire Strikes Back, so this sci-fi adventure classic is a must.",
+     "hit": false
+    },
+    {
+     "id": 1210,
+     "title": "Star Wars: Episode VI - Return of the Jedi",
+     "year": 1983,
+     "reason": "Since you enjoyed The Empire Strikes Back, you will love the thrilling conclusion to the original Star Wars trilogy.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Given your high rating for Raiders of the Lost Ark, this action-packed adventure is a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Your appreciation for action and sci-fi films like Terminator makes this groundbreaking thriller a great choice.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "You enjoyed action-adventure hits like Raiders of the Lost Ark, making this dinosaur thriller an ideal pick.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Since you liked The Terminator, this action-packed sci-fi sequel will be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Combining comedy, sci-fi, and adventure, this film fits your taste for lighthearted fantasy and adventure.",
+     "hit": true
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Your love for action and comedy blends perfectly in this sci-fi hit.",
+     "hit": false
+    },
+    {
+     "id": 4993,
+     "title": "Lord of the Rings: The Fellowship of the Ring, The",
+     "year": 2001,
+     "reason": "Given how much you enjoyed fantasy adventures like The Princess Bride, this epic journey is ideal.",
+     "hit": false
+    },
+    {
+     "id": 380,
+     "title": "True Lies",
+     "year": 1994,
+     "reason": "You rated action, comedy, and romance favorites like Speed very high, making this film a great fit.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 39,
+   "historyCount": 80,
+   "hiddenCount": 14,
+   "candidateCoverage": 0.2143,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.07142857142857142
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.07142857142857142
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.14285714285714285
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 4419,
+   "inputTokens": 2983,
+   "outputTokens": 633,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you loved acclaimed crime and drama masterpieces like The Godfather: Part II, you will appreciate this brilliant drama.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Given your high ratings for crime thrillers like Reservoir Dogs and Fargo, this classic is a perfect match.",
+     "hit": true
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Your appreciation for dark, psychological thrillers and crime dramas like Se7en and The Matrix makes this an essential pick.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "You loved Batman: Mask of the Phantasm and gritty crime thrillers, making this dark action-drama ideal for you.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Your enjoyment of top-tier sci-fi and action thrillers like The Matrix aligns well with this sci-fi classic.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Since you loved mind-bending sci-fi thrillers like The Matrix, this intricate heist film will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Your love for stylish action and crime films like Reservoir Dogs suggests you will thoroughly enjoy this martial arts thriller.",
+     "hit": false
+    },
+    {
+     "id": 4878,
+     "title": "Donnie Darko",
+     "year": 2001,
+     "reason": "Given your fondness for psychological mysteries and thrillers like The Sixth Sense, this atmospheric sci-fi drama is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Since you rated crime classics like Reservoir Dogs and The Godfather: Part II with 5 stars, this is a must-watch.",
+     "hit": true
+    },
+    {
+     "id": 541,
+     "title": "Blade Runner",
+     "year": 1982,
+     "reason": "Your high praise for atmospheric sci-fi thrillers like The Matrix makes this cyberpunk masterpiece a natural choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 46,
+   "historyCount": 33,
+   "hiddenCount": 5,
+   "candidateCoverage": 0.6,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 2019,
+   "inputTokens": 2751,
+   "outputTokens": 505,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your high ratings for Sci-Fi and Thriller movies like Twelve Monkeys and Outbreak, you will enjoy this groundbreaking cyberpunk classic.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your appreciation for crime thrillers like The Usual Suspects and Taxi Driver makes this iconic film a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "You enjoyed thrilling adventure and sci-fi films like Stargate and Congo, making this dinosaur adventure a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Given your love for epic action and adventure films like Braveheart and Stargate, this classic sci-fi masterpiece is a natural choice.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Since you rated action-packed thrillers like True Lies and The Fugitive highly, this sci-fi sequel will keep you on the edge of your seat.",
+     "hit": false
+    },
+    {
+     "id": 364,
+     "title": "Lion King, The",
+     "year": 1994,
+     "reason": "Your love for animated classics like Beauty and the Beast and Aladdin suggests you will thoroughly enjoy this musical masterpiece.",
+     "hit": true
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Given your fondness for adventure, comedy, and sci-fi, this timeless time-travel classic aligns well with your taste.",
+     "hit": false
+    },
+    {
+     "id": 47,
+     "title": "Seven (a.k.a. Se7en)",
+     "year": 1995,
+     "reason": "Your high ratings for dark crime thrillers like The Silence of the Lambs and The Usual Suspects point directly to this tense mystery.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Since you gave top marks to war-themed dramas like Braveheart and Legends of the Fall, this powerful film is an ideal match.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Your appreciation for action and adventure films like Cliffhanger and Stargate makes this classic a great choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 59,
+   "historyCount": 85,
+   "hiddenCount": 19,
+   "candidateCoverage": 0.1053,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05263157894736842
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1950,
+   "inputTokens": 2801,
+   "outputTokens": 610,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Matches your fondness for suspenseful mysteries and thrillers like The Silence of the Lambs and Fargo.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Aligns with your appreciation for crime and thriller classics such as Fargo and The French Connection.",
+     "hit": false
+    },
+    {
+     "id": 47,
+     "title": "Seven (a.k.a. Se7en)",
+     "year": 1995,
+     "reason": "Recalls the dark, gripping atmosphere of psychological thrillers like Psycho and The Silence of the Lambs.",
+     "hit": false
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "Shares the relentless action and suspense of your top thriller favorites like The French Connection.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Appeals to your love for eerie mysteries and supernatural suspense seen in Rosemary's Baby and Vertigo.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Builds on your preference for intricate psychological mysteries and thrillers like Rear Window and Vertigo.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Fits your taste in high-stakes action thrillers alongside The French Connection and The Assignment.",
+     "hit": false
+    },
+    {
+     "id": 32,
+     "title": "Twelve Monkeys (a.k.a. 12 Monkeys)",
+     "year": 1995,
+     "reason": "Combines tense mystery and thrilling sci-fi elements that match your enthusiasm for 2001: A Space Odyssey.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Matches your high ratings for gritty crime thrillers like The Silence of the Lambs and Fargo.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Delivers the same gripping mystery and action found in your favorite thrillers like The 39 Steps.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 70,
+   "historyCount": 49,
+   "hiddenCount": 11,
+   "candidateCoverage": 0.1818,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.09090909090909091
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 5433,
+   "inputTokens": 2690,
+   "outputTokens": 483,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Given your love for The Godfather, this masterpiece of crime and drama is an essential continuation.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Since you enjoyed high-tier crime and drama films like The Godfather, this gritty classic will fit your taste.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Your appreciation for powerful war dramas like Schindler's List makes this Steven Spielberg epic a great choice.",
+     "hit": false
+    },
+    {
+     "id": 1193,
+     "title": "One Flew Over the Cuckoo's Nest",
+     "year": 1975,
+     "reason": "This compelling drama aligns well with your fondness for character-driven classics like Dead Poets Society.",
+     "hit": true
+    },
+    {
+     "id": 5989,
+     "title": "Catch Me If You Can",
+     "year": 2002,
+     "reason": "Your high ratings for crime and drama movies suggest you will enjoy this clever biographical caper.",
+     "hit": false
+    },
+    {
+     "id": 3147,
+     "title": "Green Mile, The",
+     "year": 1999,
+     "reason": "Given how much you rated dramas like The Shawshank Redemption, this emotional story will resonate with you.",
+     "hit": false
+    },
+    {
+     "id": 2329,
+     "title": "American History X",
+     "year": 1998,
+     "reason": "Your preference for intense, thought-provoking drama films like Philadelphia makes this a compelling option.",
+     "hit": false
+    },
+    {
+     "id": 3578,
+     "title": "Gladiator",
+     "year": 2000,
+     "reason": "This epic drama shares the grand narrative scope of movies you loved like Gandhi and Braveheart.",
+     "hit": false
+    },
+    {
+     "id": 110,
+     "title": "Braveheart",
+     "year": 1995,
+     "reason": "Since you appreciate powerful historical dramas and war epics, this classic fits your viewing profile.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your appreciation for acclaimed crime and drama favorites points toward this cinematic milestone.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 78,
+   "historyCount": 48,
+   "hiddenCount": 6,
+   "candidateCoverage": 0.8333,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.16666666666666666
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.16666666666666666
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.3333333333333333
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 8479,
+   "inputTokens": 2926,
+   "outputTokens": 649,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Since you enjoyed Star Wars: Episode IV - A New Hope, you will love this classic sci-fi adventure.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "This gripping action thriller features the intense crime and drama elements you loved in The Matrix and Die Hard.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "This mind-bending sci-fi thriller matches your high ratings for The Matrix and Terminator 2: Judgment Day.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Given your love for Jurassic Park and True Lies, this action-packed adventure is a perfect match.",
+     "hit": true
+    },
+    {
+     "id": 1210,
+     "title": "Star Wars: Episode VI - Return of the Jedi",
+     "year": 1983,
+     "reason": "Completing the original trilogy, this sci-fi adventure fits your fondness for Star Wars: Episode IV - A New Hope.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "This thrilling crime drama appeals to your taste for intense movies like Pulp Fiction and The Matrix.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This comedy and sci-fi classic matches your enthusiasm for fun adventures like Toy Story and Jurassic Park.",
+     "hit": true
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "An exceptional thriller that will captivate you just as much as Con Air and Die Hard 2.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Combining action, comedy, and sci-fi, this movie hits the exact notes you loved in True Lies.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "This high-octane action thriller is ideal for fans of Lethal Weapon and The Sum of All Fears.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 88,
+   "historyCount": 44,
+   "hiddenCount": 12,
+   "candidateCoverage": 0.4167,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.25
+   },
+   "returnedByModel": 10,
+   "accepted": 9,
+   "hallucinated": 0,
+   "otherInvalid": 1,
+   "latencyMs": 15493,
+   "inputTokens": 2844,
+   "outputTokens": 611,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Since you loved The Big Lebowski and The Usual Suspects, this iconic crime film is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your high ratings for Inception and V for Vendetta, this sci-fi action masterpiece will suit your taste.",
+     "hit": false
+    },
+    {
+     "id": 593,
+     "title": "Silence of the Lambs, The",
+     "year": 1991,
+     "reason": "Your love for dark thrillers like Se7en and Mystic River makes this psychological masterpiece a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Given your appreciation for masterclass crime dramas like Casino and Goodfellas, this is essential viewing.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Matches your affinity for gritty, mind-bending dramas and thrillers like Inception and Jacob's Ladder.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Your praise for complex mystery thrillers like Inception and The Usual Suspects aligns with this clever puzzle.",
+     "hit": true
+    },
+    {
+     "id": 4878,
+     "title": "Donnie Darko",
+     "year": 2001,
+     "reason": "Fans of psychological mysteries and dark sci-fi like Children of Men will thoroughly enjoy this atmospheric film.",
+     "hit": true
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "Given your fondness for intense crime thrillers like No Country for Old Men and The Usual Suspects.",
+     "hit": true
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Since you rated Casino and The Usual Suspects highly, this legendary crime drama is right up your alley.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 98,
+   "historyCount": 73,
+   "hiddenCount": 15,
+   "candidateCoverage": 0.0667,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 2528,
+   "inputTokens": 3101,
+   "outputTokens": 618,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Matches your love for top-tier sci-fi adventures like Interstellar and Arrival with its groundbreaking action and mind-bending concepts.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "Delivers the thrilling action and adventure you praised in films like Avengers: Infinity War - Part I and Die Hard.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combines intense action and stellar drama, much like your top-rated Shutter Island and Die Hard.",
+     "hit": false
+    },
+    {
+     "id": 6377,
+     "title": "Finding Nemo",
+     "year": 2003,
+     "reason": "A delightful animated adventure that fits your high ratings for movies like Coco and Toy Story.",
+     "hit": false
+    },
+    {
+     "id": 4886,
+     "title": "Monsters, Inc.",
+     "year": 2001,
+     "reason": "Captures the wonderful animated charm and comedy you enjoyed in Shrek and The Incredibles.",
+     "hit": false
+    },
+    {
+     "id": 60069,
+     "title": "WALL·E",
+     "year": 2008,
+     "reason": "Blends imaginative sci-fi and animation brilliantly, matching your enthusiasm for Wall-E era picks and films like Interstellar.",
+     "hit": false
+    },
+    {
+     "id": 68954,
+     "title": "Up",
+     "year": 2009,
+     "reason": "An emotionally resonant animated adventure that aligns with your love for beautifully crafted films like Coco.",
+     "hit": false
+    },
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "A legendary space adventure that will satisfy your appreciation for sci-fi epics like Interstellar and Thor: Ragnarok.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Combines comedy and sci-fi action just like Deadpool 2 and Megamind.",
+     "hit": false
+    },
+    {
+     "id": 1200,
+     "title": "Aliens",
+     "year": 1986,
+     "reason": "Builds on your high rating for Alien with even more high-stakes sci-fi horror action.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 104,
+   "historyCount": 218,
+   "hiddenCount": 26,
+   "candidateCoverage": 0.0385,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.038461538461538464
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1862,
+   "inputTokens": 3041,
+   "outputTokens": 607,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1,
+     "title": "Toy Story",
+     "year": 1995,
+     "reason": "You will love this animated comedy adventure, much like your top-rated Shrek and Wallace & Gromit films.",
+     "hit": false
+    },
+    {
+     "id": 3114,
+     "title": "Toy Story 2",
+     "year": 1999,
+     "reason": "Given your high ratings for animated adventures like Shrek and Beauty and the Beast, this sequel is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "This delightful mix of comedy, romance, and fantasy fits right in with your love for Monty Python and The Holy Grail.",
+     "hit": false
+    },
+    {
+     "id": 68954,
+     "title": "Up",
+     "year": 2009,
+     "reason": "This acclaimed animation blends children's adventure and comedy elements that you rated 5 stars in Shrek and Wallace & Gromit.",
+     "hit": true
+    },
+    {
+     "id": 1307,
+     "title": "When Harry Met Sally...",
+     "year": 1989,
+     "reason": "Since you adore romantic comedies like Notting Hill and When Harry Met Sally..., this is a guaranteed hit.",
+     "hit": false
+    },
+    {
+     "id": 2858,
+     "title": "American Beauty",
+     "year": 1999,
+     "reason": "This acclaimed drama with romantic and comedic undertones aligns well with your appreciation for fine drama and romance.",
+     "hit": false
+    },
+    {
+     "id": 1073,
+     "title": "Willy Wonka & the Chocolate Factory",
+     "year": 1971,
+     "reason": "Your love for Charlie and the Chocolate Factory makes this original musical fantasy comedy a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 2174,
+     "title": "Beetlejuice",
+     "year": 1988,
+     "reason": "This whimsical fantasy comedy shares the playful tone of your favorite fantasy and comedy features.",
+     "hit": false
+    },
+    {
+     "id": 1704,
+     "title": "Good Will Hunting",
+     "year": 1997,
+     "reason": "This touching drama with romantic elements matches your appreciation for emotional storytelling like Schindler's List.",
+     "hit": false
+    },
+    {
+     "id": 2797,
+     "title": "Big",
+     "year": 1988,
+     "reason": "This fantasy comedy about growing up fits the cheerful and heartwarming tone of your 4.5-star favorites.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 115,
+   "historyCount": 89,
+   "hiddenCount": 16,
+   "candidateCoverage": 0.25,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.0625
+   },
+   "ok": false,
+   "error": "AI provider returned HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  },
+  {
+   "userId": 122,
+   "historyCount": 233,
+   "hiddenCount": 54,
+   "candidateCoverage": 0.0185,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 27576,
+   "inputTokens": 2737,
+   "outputTokens": 502,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Since you enjoyed Die Hard: With a Vengeance, this classic action thriller will provide more thrilling excitement.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Your love for action-packed sci-fi comedies like Mars Attacks! makes this an ideal choice.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Given your high rating for Planet Terror and Grindhouse, you will love this stylish, action-packed revenge film.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Your appreciation for sci-fi action thrillers like Total Recall and Dredd means you will enjoy this classic.",
+     "hit": false
+    },
+    {
+     "id": 1527,
+     "title": "Fifth Element, The",
+     "year": 1997,
+     "reason": "This blend of action, adventure, and sci-fi comedy matches your enthusiasm for Mars Attacks! and World's End.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "Your fondness for sci-fi comedies like Mars Attacks! and World's End makes this supernatural classic a great fit.",
+     "hit": false
+    },
+    {
+     "id": 541,
+     "title": "Blade Runner",
+     "year": 1982,
+     "reason": "Given your appreciation for atmospheric sci-fi thrillers like Dark City, this cinematic masterpiece is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 4878,
+     "title": "Donnie Darko",
+     "year": 2001,
+     "reason": "Your love for mind-bending sci-fi and mystery, seen in Dark City, suggests you will enjoy this cult favorite.",
+     "hit": false
+    },
+    {
+     "id": 7361,
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "reason": "This imaginative sci-fi drama fits your appreciation for unique, highly-rated films like Brazil.",
+     "hit": false
+    },
+    {
+     "id": 44191,
+     "title": "V for Vendetta",
+     "year": 2006,
+     "reason": "Your interest in action-heavy sci-fi thrillers like Dredd makes this dystopian adventure a great choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 132,
+   "historyCount": 277,
+   "hiddenCount": 18,
+   "candidateCoverage": 0.3889,
+   "popular": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.16666666666666666
+   },
+   "genrePopular": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.16666666666666666
+   },
+   "ok": true,
+   "ai": {
+    "hits": 4,
+    "precision": 0.4,
+    "recall": 0.2222222222222222
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1805,
+   "inputTokens": 2922,
+   "outputTokens": 607,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "You enjoyed crime and drama films like Mulholland Drive and American Beauty, so you will appreciate this classic.",
+     "hit": true
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given your high ratings for dramas like Girl, Interrupted and American Beauty, this powerful drama is a great fit.",
+     "hit": true
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Your love for dark, thrilling dramas like Mulholland Drive and The Matrix makes this a perfect match.",
+     "hit": true
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combining action, crime, and drama elements reminiscent of your favorites like Kill Bill and The Matrix.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "This mind-bending sci-fi thriller appeals to your taste for complex narratives seen in The Matrix and Mulholland Drive.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Matches your preference for well-crafted crime and drama combinations like Bandits and Some Like It Hot.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "You enjoy suspenseful mysteries and thrillers like Psycho and Mulholland Drive.",
+     "hit": false
+    },
+    {
+     "id": 4973,
+     "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le)",
+     "year": 2001,
+     "reason": "Your fondness for charming comedies and romances like Lost in Translation makes this French masterpiece ideal.",
+     "hit": true
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "Fits your taste for clever comedies with a fantasy or romance touch, similar to Bridget Jones's Diary.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "A delightful blend of adventure, comedy, and romance that aligns with your love for Howl's Moving Castle.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 144,
+   "historyCount": 102,
+   "hiddenCount": 12,
+   "candidateCoverage": 0.25,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 17348,
+   "inputTokens": 3080,
+   "outputTokens": 612,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you loved American History X and In the Name of the Father, this powerful drama is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Given your high rating for Indiana Jones and the Last Crusade, you will thoroughly enjoy this classic adventure.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Your appreciation for crime dramas like American History X makes this masterpiece an essential choice.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combining action, crime, and drama, this film fits the thrilling tone of movies like Seven and The Matrix.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Given how much you enjoyed Memento and The Matrix, this mind-bending thriller is right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "This delightful mix of adventure, comedy, and romance will appeal to fans of Pirates of the Caribbean.",
+     "hit": false
+    },
+    {
+     "id": 1704,
+     "title": "Good Will Hunting",
+     "year": 1997,
+     "reason": "Your love for heartfelt dramas like Chocolat suggests you will appreciate this touching story.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Since you enjoy engaging adventures with a touch of comedy, this classic sci-fi hit is a great match.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Given your high ratings for crime and thriller films like Seven, this acclaimed movie is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 48780,
+     "title": "Prestige, The",
+     "year": 2006,
+     "reason": "Your fondness for mystery and thriller elements in Memento makes this magical puzzle film a perfect choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 155,
+   "historyCount": 36,
+   "hiddenCount": 8,
+   "candidateCoverage": 0.625,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.125
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 9016,
+   "inputTokens": 2647,
+   "outputTokens": 539,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Since you loved Star Wars: Episode IV - A New Hope, you will thoroughly enjoy this classic sci-fi sequel.",
+     "hit": false
+    },
+    {
+     "id": 1210,
+     "title": "Star Wars: Episode VI - Return of the Jedi",
+     "year": 1983,
+     "reason": "As a fan of Star Wars: Episode IV - A New Hope, this epic conclusion is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Your high rating for Armour of God II suggests you will love this thrilling action-adventure classic.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your enjoyment of action-packed sci-fi thrillers like Armageddon, this groundbreaking film will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Your appreciation for action and sci-fi hits like U-571 makes this blockbuster a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Combines adventure, comedy, and sci-fi elements that align well with your taste in Galaxy Quest.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Features the perfect blend of action, comedy, and sci-fi that you enjoyed in Galaxy Quest.",
+     "hit": true
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Matches your fondness for adventurous comedies with a great mix of fantasy and romance.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Since you liked Shaft and U-571, this high-stakes action thriller will keep you on the edge of your seat.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "Delivers the thrilling action and sci-fi adventure you appreciated in Armageddon.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 168,
+   "historyCount": 75,
+   "hiddenCount": 18,
+   "candidateCoverage": 0.1111,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05555555555555555
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05555555555555555
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05555555555555555
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 19301,
+   "inputTokens": 2859,
+   "outputTokens": 627,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you loved powerful crime dramas like The Godfather and 12 Angry Men, this gripping masterpiece is a natural fit.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Your high ratings for war epics like Apocalypse Now and Platoon make this intense historical drama a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Given your fondness for intricate mystery and crime thrillers like Chinatown and The Usual Suspects, you will enjoy this puzzle.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Your appreciation for gritty crime films like Goodfellas and Pulp Fiction suggests you will love this tense heist thriller.",
+     "hit": true
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "Since you rate crime dramas like Goodfellas and The Godfather Part II so highly, this gritty cop thriller will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "This psychological thriller features the dark, gritty tone found in your favorite crime and mystery films like Chinatown.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Given your enjoyment of high-stakes crime and action thrillers, this acclaimed feature delivers intense dramatic depth.",
+     "hit": false
+    },
+    {
+     "id": 527,
+     "title": "Schindler's List",
+     "year": 1993,
+     "reason": "Your deep appreciation for profound historical dramas like The Deer Hunter makes this Spielberg masterpiece essential viewing.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Combining quirky comedy with a crime plot, this cult classic matches your taste for unique comedic storytelling like Fargo.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Given your love for stylish action and crime films like Pulp Fiction, this violent revenge saga will entertain you.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 183,
+   "historyCount": 45,
+   "hiddenCount": 8,
+   "candidateCoverage": 0.125,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1942,
+   "inputTokens": 2894,
+   "outputTokens": 506,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "You gave 4 and 5 stars to classic sci-fi and adventure films like Star Wars: Episode VI - Return of the Jedi.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Given your high ratings for action and adventure classics like Goldfinger, you will love this iconic thrill ride.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Your love for action and sci-fi hits like Terminator 2: Judgment Day makes this mind-bending thriller a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "You enjoyed high-stakes adventure and action in Hunt for Red October, so this classic sequel is a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 3578,
+     "title": "Gladiator",
+     "year": 2000,
+     "reason": "Your high ratings for epic historical dramas like Braveheart and Ben-Hur mean you will appreciate this grand action spectacle.",
+     "hit": false
+    },
+    {
+     "id": 780,
+     "title": "Independence Day (a.k.a. ID4)",
+     "year": 1996,
+     "reason": "Given your appreciation for action-packed sci-fi like Aliens, this blockbuster event movie will appeal to you.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Since you gave top marks to Terminator 2: Judgment Day, you will certainly enjoy the thrilling original sci-fi classic.",
+     "hit": false
+    },
+    {
+     "id": 541,
+     "title": "Blade Runner",
+     "year": 1982,
+     "reason": "Your affinity for atmospheric sci-fi and thriller elements in Alien suggests you will enjoy this masterwork.",
+     "hit": false
+    },
+    {
+     "id": 165,
+     "title": "Die Hard: With a Vengeance",
+     "year": 1995,
+     "reason": "You rated Die Hard well, making this explosive action sequel a great match for your tastes.",
+     "hit": false
+    },
+    {
+     "id": 648,
+     "title": "Mission: Impossible",
+     "year": 1996,
+     "reason": "Your fondness for tense thrillers like The Fugitive makes this high-action espionage film an ideal choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 188,
+   "historyCount": 38,
+   "hiddenCount": 9,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 8274,
+   "inputTokens": 2731,
+   "outputTokens": 625,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1073,
+     "title": "Willy Wonka & the Chocolate Factory",
+     "year": 1971,
+     "reason": "You loved classic musicals and family-friendly fantasy films like The Wizard of Oz and Mary Poppins.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Given your high ratings for animated musical classics like Fantasia, this magical adventure will delight you.",
+     "hit": false
+    },
+    {
+     "id": 364,
+     "title": "Lion King, The",
+     "year": 1994,
+     "reason": "This animated musical masterpiece aligns with your love for children's fantasy and musical films like Beauty and the Beast.",
+     "hit": false
+    },
+    {
+     "id": 595,
+     "title": "Beauty and the Beast",
+     "year": 1991,
+     "reason": "This enchanting musical and romance fits right in with your fondness for animated classics and romantic stories.",
+     "hit": false
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "Your strong preference for clever comedies like Ferris Bueller's Day Off and Groundhog Day's romantic charm makes this a great match.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Combines comedy, romance, and adventure, perfectly matching your love for lighthearted classics like The Wizard of Oz.",
+     "hit": false
+    },
+    {
+     "id": 539,
+     "title": "Sleepless in Seattle",
+     "year": 1993,
+     "reason": "Since you enjoyed romantic comedies like The Shop Around the Corner, this heartfelt romance will be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This highly entertaining adventure comedy complements your appreciation for fun, iconic 80s comedies like Ferris Bueller's Day Off.",
+     "hit": false
+    },
+    {
+     "id": 500,
+     "title": "Mrs. Doubtfire",
+     "year": 1993,
+     "reason": "Your affinity for heartwarming comedies like My Cousin Vinny and Mrs. Doubtfire's family-focused humor make this a solid choice.",
+     "hit": false
+    },
+    {
+     "id": 34,
+     "title": "Babe",
+     "year": 1995,
+     "reason": "This charming drama appeals to the same gentle, family-oriented storytelling you appreciated in films like Children of a Lesser God.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 200,
+   "historyCount": 267,
+   "hiddenCount": 42,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 9289,
+   "inputTokens": 2936,
+   "outputTokens": 617,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Since you loved The Matrix and Star Wars, this classic sci-fi action masterpiece will completely thrill you.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "This mind-bending sci-fi thriller matches your high ratings for The Matrix and Donnie Darko.",
+     "hit": false
+    },
+    {
+     "id": 380,
+     "title": "True Lies",
+     "year": 1994,
+     "reason": "Combines action, comedy, and romance just like your favorites Mr. & Mrs. Smith and Wanted.",
+     "hit": false
+    },
+    {
+     "id": 48780,
+     "title": "Prestige, The",
+     "year": 2006,
+     "reason": "Features the clever mystery and thriller elements you enjoyed in Fight Club and Donnie Darko.",
+     "hit": false
+    },
+    {
+     "id": 4011,
+     "title": "Snatch",
+     "year": 2000,
+     "reason": "This fast-paced comedy crime film is right up your alley alongside Pulp Fiction and Hot Fuzz.",
+     "hit": false
+    },
+    {
+     "id": 44191,
+     "title": "V for Vendetta",
+     "year": 2006,
+     "reason": "An action-packed sci-fi thriller that fits your enthusiasm for The Matrix and Sin City.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "A brilliant dark comedy and crime film matching your love for Pulp Fiction and Grosse Pointe Blank.",
+     "hit": false
+    },
+    {
+     "id": 68157,
+     "title": "Inglourious Basterds",
+     "year": 2009,
+     "reason": "Delivers the stylish action, crime, and dark humor you praised in Kill Bill: Vol. 1 and Pulp Fiction.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "A quintessential comedy with sci-fi and action that fits your playful taste like Ferris Bueller's Day Off.",
+     "hit": false
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "A stellar crime thriller with great drama that aligns with your high ratings for Fight Club and Pulp Fiction.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 212,
+   "historyCount": 198,
+   "hiddenCount": 34,
+   "candidateCoverage": 0.0294,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 5915,
+   "inputTokens": 2948,
+   "outputTokens": 621,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Since you like The Goonies and Raiders of the Lost Ark, this classic adventure comedy is a great match.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Given your enjoyment of Shrek and Scott Pilgrim vs. the World, you will love this fantasy adventure comedy.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Your positive ratings for Guardians of the Galaxy 2 and Hot Fuzz make this action-comedy a sure hit.",
+     "hit": false
+    },
+    {
+     "id": 5349,
+     "title": "Spider-Man",
+     "year": 2002,
+     "reason": "Since you enjoyed Doctor Strange and Untitled Spider-Man Reboot, this classic action-packed superhero film fits your taste.",
+     "hit": false
+    },
+    {
+     "id": 4886,
+     "title": "Monsters, Inc.",
+     "year": 2001,
+     "reason": "Given your love for Despicable Me and Shrek, this delightful animated comedy is right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 2115,
+     "title": "Indiana Jones and the Temple of Doom",
+     "year": 1984,
+     "reason": "Your fondness for Raiders of the Lost Ark and Indiana Jones and the Last Crusade means you will enjoy this adventure.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Since you enjoyed Fight Club and Old Boy, this tense action thriller will keep you hooked.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Given your ratings for Terminator, The and Batman Begins, this action classic is a great choice.",
+     "hit": false
+    },
+    {
+     "id": 380,
+     "title": "True Lies",
+     "year": 1994,
+     "reason": "Your appreciation for action and comedy like Hot Fuzz and Terminator 2 makes this a fun pick.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Since you gave high ratings to crime dramas like Shawshank Redemption, The, you will appreciate this masterpiece.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 222,
+   "historyCount": 200,
+   "hiddenCount": 9,
+   "candidateCoverage": 0.1111,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 8487,
+   "inputTokens": 2935,
+   "outputTokens": 601,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Matches your high ratings for crime and drama masterpieces like The Godfather and The Departed.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Combines comedy, crime, and drama elements similarly to your favorites like The Hangover and Wolf of Wall Street.",
+     "hit": false
+    },
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "Offers the epic sci-fi adventure elements you enjoyed in Back to the Future and V for Vendetta.",
+     "hit": false
+    },
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "A fantastic sci-fi adventure that aligns with your love for grand cinematic experiences.",
+     "hit": false
+    },
+    {
+     "id": 3147,
+     "title": "Green Mile, The",
+     "year": 1999,
+     "reason": "Features the strong crime and drama storytelling found in your highly rated films like A Beautiful Mind.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Delivers the high-stakes action and thriller pacing you appreciated in Argo and The Dark Knight Rises.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Blends action, comedy, and sci-fi just like Ghostbusters and Back to the Future.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Provides the thrilling action and adventure style seen in Gladiator and Batman: The Dark Knight Returns.",
+     "hit": false
+    },
+    {
+     "id": 6,
+     "title": "Heat",
+     "year": 1995,
+     "reason": "A gripping crime thriller that fits your preference for intense movies like The Departed.",
+     "hit": false
+    },
+    {
+     "id": 1136,
+     "title": "Monty Python and the Holy Grail",
+     "year": 1975,
+     "reason": "Delivers classic comedy and adventure similar to your favorite fun films.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 229,
+   "historyCount": 52,
+   "hiddenCount": 8,
+   "candidateCoverage": 0.5,
+   "popular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.25
+   },
+   "genrePopular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.25
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.25
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 21838,
+   "inputTokens": 2733,
+   "outputTokens": 553,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Matches your love for sci-fi and action thrillers like Terminator 2: Judgment Day.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Fits your appreciation for gritty crime dramas and thrillers like Pulp Fiction and The Shawshank Redemption.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Aligns with your preference for suspenseful crime and thriller films like The Silence of the Lambs.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Shares the intense action and thriller elements you enjoyed in Speed and GoldenEye.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Captures the high-stakes mystery and thrilling action found in your favorites like The Fugitive.",
+     "hit": false
+    },
+    {
+     "id": 648,
+     "title": "Mission: Impossible",
+     "year": 1996,
+     "reason": "Combines action and thrilling adventure much like Clear and Present Danger.",
+     "hit": true
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Extends your taste for acclaimed crime dramas and dark comedies like Get Shorty.",
+     "hit": false
+    },
+    {
+     "id": 733,
+     "title": "Rock, The",
+     "year": 1996,
+     "reason": "Delivers the explosive action and thriller pace you liked in Natural Born Killers.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Matches your high rating for epic war dramas like Braveheart.",
+     "hit": false
+    },
+    {
+     "id": 1,
+     "title": "Toy Story",
+     "year": 1995,
+     "reason": "Appeals to your fondness for top-tier animated features like The Lion King.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 238,
+   "historyCount": 35,
+   "hiddenCount": 8,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 16717,
+   "inputTokens": 2655,
+   "outputTokens": 570,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "You will likely enjoy this film because of your love for war and drama movies like Patton.",
+     "hit": false
+    },
+    {
+     "id": 110,
+     "title": "Braveheart",
+     "year": 1995,
+     "reason": "Given your high ratings for war and drama films like Doctor Zhivago, this epic will appeal to you.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "This action-packed thriller matches your enthusiasm for gritty crime and action favorites like Magnum Force.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your appreciation for crime and thriller classics like The French Connection makes this an ideal pick.",
+     "hit": false
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "This acclaimed drama fits your taste for compelling dramatic storytelling seen in Godfather: Part II, The.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Your fondness for top-tier crime films like The Godfather: Part II, The suggests you will enjoy this masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "This tense mystery and crime thriller aligns well with your ratings for Basic Instinct.",
+     "hit": false
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "Your strong preference for action and thriller combinations like Dirty Harry makes this a great choice.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Given your enjoyment of intricate mystery and thriller films like Mulholland Drive, this will keep you hooked.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "This crime thriller complements your appreciation for suspenseful movies like Play Misty for Me.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 247,
+   "historyCount": 120,
+   "hiddenCount": 13,
+   "candidateCoverage": 0.3077,
+   "popular": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.23076923076923078
+   },
+   "genrePopular": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.23076923076923078
+   },
+   "ok": true,
+   "ai": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.23076923076923078
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 7758,
+   "inputTokens": 3063,
+   "outputTokens": 606,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 3114,
+     "title": "Toy Story 2",
+     "year": 1999,
+     "reason": "Since you loved Toy Story, you will thoroughly enjoy this equally charming animated adventure.",
+     "hit": true
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Your high ratings for crime dramas like The Usual Suspects and The Departed make this a great choice.",
+     "hit": true
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Given your appreciation for suspenseful thrillers like Fight Club, this classic action-packed hit is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 5816,
+     "title": "Harry Potter and the Chamber of Secrets",
+     "year": 2002,
+     "reason": "You gave high praise to the other Harry Potter films, so this magical adventure is a natural fit.",
+     "hit": false
+    },
+    {
+     "id": 541,
+     "title": "Blade Runner",
+     "year": 1982,
+     "reason": "Your love for thought-provoking sci-fi thrillers like Ex Machina and Donnie Darko points directly to this classic.",
+     "hit": false
+    },
+    {
+     "id": 1653,
+     "title": "Gattaca",
+     "year": 1997,
+     "reason": "Matches your strong preference for intelligent sci-fi dramas such as The Prestige and Ex Machina.",
+     "hit": false
+    },
+    {
+     "id": 1387,
+     "title": "Jaws",
+     "year": 1975,
+     "reason": "Given how much you enjoyed classic creature features and thrillers like Jurassic Park, this is a great pick.",
+     "hit": false
+    },
+    {
+     "id": 3996,
+     "title": "Crouching Tiger, Hidden Dragon (Wo hu cang long)",
+     "year": 2000,
+     "reason": "Combines great action and drama, appealing to the tastes you showed in films like The Princess Bride.",
+     "hit": false
+    },
+    {
+     "id": 1206,
+     "title": "Clockwork Orange, A",
+     "year": 1971,
+     "reason": "Your fondness for dark, psychological crime dramas like Fight Club makes this a compelling choice.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Since you appreciate classic family fantasy adventures like The Wizard of Oz, you will enjoy this musical journey.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 260,
+   "historyCount": 121,
+   "hiddenCount": 15,
+   "candidateCoverage": 0.2,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.06666666666666667
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.06666666666666667
+   },
+   "ok": true,
+   "ai": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 2003,
+   "inputTokens": 2958,
+   "outputTokens": 629,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given your high ratings for crime and drama masterpieces like Pulp Fiction, you will likely appreciate this powerful film.",
+     "hit": false
+    },
+    {
+     "id": 593,
+     "title": "Silence of the Lambs, The",
+     "year": 1991,
+     "reason": "Since you loved thrillers like Taxi Driver and The Usual Suspects, this tense crime mystery will be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Your praise for top-tier crime films like Reservoir Dogs makes this classic crime drama a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Given your appreciation for gritty crime dramas like Fargo and Pulp Fiction, this Scorsese classic is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Your love for stylish, action-packed crime films like Pulp Fiction and Run Lola Run suggests you will enjoy this.",
+     "hit": true
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Since you rated comedies with crime elements like Fargo and Pulp Fiction so highly, this quirky comedy is a great match.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Your fondness for psychological thrillers and complex dramas like Pi and Taxi Driver makes this a strong candidate.",
+     "hit": true
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "Given how much you enjoyed suspenseful crime thrillers like The Usual Suspects, this intense drama will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Your appreciation for mind-bending thrillers and science fiction like Pi suggests you will enjoy this complex narrative.",
+     "hit": false
+    },
+    {
+     "id": 2329,
+     "title": "American History X",
+     "year": 1998,
+     "reason": "Since you rated powerful, hard-hitting dramas like Sling Blade with high marks, this impactful film will resonate with you.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 266,
+   "historyCount": 144,
+   "hiddenCount": 22,
+   "candidateCoverage": 0.3182,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.045454545454545456
+   },
+   "genrePopular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.09090909090909091
+   },
+   "ok": true,
+   "ai": {
+    "hits": 5,
+    "precision": 0.5,
+    "recall": 0.22727272727272727
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 2693,
+   "inputTokens": 2899,
+   "outputTokens": 636,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "You will enjoy this crime thriller because you loved highly rated crime dramas like Casino and Donnie Brasco.",
+     "hit": true
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given your high ratings for crime and drama masterpieces like The Untouchables, this powerful drama is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Since you gave 5 stars to classic crime and drama films like Casino and Donnie Brasco, this epic is essential.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Your love for dark, acclaimed comedy-dramas and crime films like Trainspotting and Raising Arizona makes this an ideal match.",
+     "hit": true
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Your appreciation for intense crime and drama films like Casino and The Untouchables guarantees you will love this.",
+     "hit": true
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Given your preference for stylish action-packed thrillers like True Romance and Ronin, this high-octane movie will entertain you.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Since you enjoyed cult comedy classics like Heathers and Raising Arizona, this quirky comedy is right up your alley.",
+     "hit": true
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "Your high ratings for gritty crime and thriller movies like Donnie Brasco and Ronin make this an easy recommendation.",
+     "hit": false
+    },
+    {
+     "id": 733,
+     "title": "Rock, The",
+     "year": 1996,
+     "reason": "You loved action-packed thrillers like Hunt for Red October and Ronin, making this explosive adventure a great choice.",
+     "hit": true
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Following your 5-star ratings for crime classics like Casino, this continuation of the mafia saga is a must-watch.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 279,
+   "historyCount": 140,
+   "hiddenCount": 9,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 3303,
+   "inputTokens": 3001,
+   "outputTokens": 596,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 47,
+     "title": "Seven (a.k.a. Se7en)",
+     "year": 1995,
+     "reason": "Since you love thrillers like Prisoners and Nightcrawler, you will enjoy this dark and gripping mystery.",
+     "hit": false
+    },
+    {
+     "id": 5445,
+     "title": "Minority Report",
+     "year": 2002,
+     "reason": "This blend of sci-fi and thriller aligns with your high ratings for Ex Machina and Blade Runner.",
+     "hit": false
+    },
+    {
+     "id": 4878,
+     "title": "Donnie Darko",
+     "year": 2001,
+     "reason": "Matches your preference for mind-bending sci-fi mysteries like Moon and The Prestige.",
+     "hit": false
+    },
+    {
+     "id": 32,
+     "title": "Twelve Monkeys (a.k.a. 12 Monkeys)",
+     "year": 1995,
+     "reason": "Fits your appreciation for complex sci-fi thrillers like Children of Men and Interstellar.",
+     "hit": false
+    },
+    {
+     "id": 1617,
+     "title": "L.A. Confidential",
+     "year": 1997,
+     "reason": "A stellar crime thriller that fits your taste for movies like Pulp Fiction and The Dark Knight Rises.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Given your love for Pulp Fiction, this crime thriller will be right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 1527,
+     "title": "Fifth Element, The",
+     "year": 1997,
+     "reason": "Combines action and sci-fi in a way that echoes your enjoyment of Predator and Aliens.",
+     "hit": false
+    },
+    {
+     "id": 6,
+     "title": "Heat",
+     "year": 1995,
+     "reason": "An intense action crime thriller that matches your praise for Die Hard and John Wick.",
+     "hit": false
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "A fast-paced thriller that appeals to your love for action-packed movies like Edge of Tomorrow.",
+     "hit": false
+    },
+    {
+     "id": 1356,
+     "title": "Star Trek: First Contact",
+     "year": 1996,
+     "reason": "Satisfies your appetite for classic action-packed sci-fi adventures like Star Wars.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 287,
+   "historyCount": 121,
+   "hiddenCount": 23,
+   "candidateCoverage": 0.1739,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.043478260869565216
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.08695652173913043
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 9322,
+   "inputTokens": 2982,
+   "outputTokens": 643,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 7153,
+     "title": "Lord of the Rings: The Return of the King, The",
+     "year": 2003,
+     "reason": "Since you loved The Fellowship of the Ring and The Two Towers, you will definitely enjoy this epic fantasy conclusion.",
+     "hit": false
+    },
+    {
+     "id": 7361,
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "reason": "This inventive drama and romance shares the imaginative emotional depth of your favorite films like Punch-Drunk Love and Lost in Translation.",
+     "hit": false
+    },
+    {
+     "id": 2997,
+     "title": "Being John Malkovich",
+     "year": 1999,
+     "reason": "Fans of quirky comedies and fantasies like Beetlejuice and Amelie will appreciate this brilliantly bizarre and creative film.",
+     "hit": true
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given your high ratings for powerful dramas like Schindler's List and Requiem for a Dream, this acclaimed classic is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your appreciation for compelling crime and drama films like Fight Club and Mulholland Drive makes this stylish masterpiece a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "This clever blend of comedy and fantasy aligns well with your enjoyed films like The Truman Show and Beetlejuice.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Your taste for gripping crime and dark comedy elements found in Mulholland Drive suggests you will enjoy this acclaimed thriller.",
+     "hit": true
+    },
+    {
+     "id": 2502,
+     "title": "Office Space",
+     "year": 1999,
+     "reason": "If you enjoy witty comedies like Mystery Science Theater 3000 and Spaceballs, this workplace satire will hit all the right notes.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "This cult-classic comedy matches your fondness for distinctive, eccentric comedic storytelling.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Combining intricate mystery and sci-fi mind-bending thrills, this will appeal to your appreciation of complex films like Fight Club and Mulholland Drive.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 308,
+   "historyCount": 92,
+   "hiddenCount": 7,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 20429,
+   "inputTokens": 3064,
+   "outputTokens": 599,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 4896,
+     "title": "Harry Potter and the Sorcerer's Stone (a.k.a. Harry Potter and the Philosopher's Stone)",
+     "year": 2001,
+     "reason": "You will love this fantasy adventure since you gave top ratings to Harry Potter and the Prisoner of Azkaban.",
+     "hit": false
+    },
+    {
+     "id": 1,
+     "title": "Toy Story",
+     "year": 1995,
+     "reason": "Since you enjoyed animated adventure films like Finding Nemo and The Incredibles, this classic is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 3114,
+     "title": "Toy Story 2",
+     "year": 1999,
+     "reason": "Given your high ratings for animated family adventures like Monsters, Inc., you will enjoy this sequel.",
+     "hit": false
+    },
+    {
+     "id": 4306,
+     "title": "Shrek",
+     "year": 2001,
+     "reason": "This animated fantasy comedy aligns with your love for fun, whimsical films like The Princess Bride.",
+     "hit": false
+    },
+    {
+     "id": 364,
+     "title": "Lion King, The",
+     "year": 1994,
+     "reason": "You appreciated animated features with great music and drama like Pocahontas.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "This musical fantasy adventure matches your taste in imaginative animation like Spirited Away.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This fun sci-fi adventure fits your preference for lighthearted, engaging storytelling like The Avengers.",
+     "hit": false
+    },
+    {
+     "id": 595,
+     "title": "Beauty and the Beast",
+     "year": 1991,
+     "reason": "Your positive ratings for animated fantasy and musical elements in Pocahontas make this a great choice.",
+     "hit": false
+    },
+    {
+     "id": 68954,
+     "title": "Up",
+     "year": 2009,
+     "reason": "Given your fondness for emotional animated adventures like WALL·E, this film will resonate with you.",
+     "hit": false
+    },
+    {
+     "id": 2355,
+     "title": "Bug's Life, A",
+     "year": 1998,
+     "reason": "You will enjoy this lighthearted animated adventure much like Finding Nemo and The Incredibles.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 317,
+   "historyCount": 151,
+   "hiddenCount": 17,
+   "candidateCoverage": 0.2353,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.11764705882352941
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 6260,
+   "inputTokens": 2912,
+   "outputTokens": 576,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Matches your love for intricate mystery and thriller films like Prisoners and The Girl with the Dragon Tattoo.",
+     "hit": false
+    },
+    {
+     "id": 6,
+     "title": "Heat",
+     "year": 1995,
+     "reason": "Aligns with your preference for intense action-packed crime dramas like Collateral and Scarface.",
+     "hit": true
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "A masterclass in crime and drama that fits your high ratings for The Departed and Donnie Brasco.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Delivers the gripping action and thrills you enjoyed in Léon: The Professional and Kill Bill.",
+     "hit": false
+    },
+    {
+     "id": 4963,
+     "title": "Ocean's Eleven",
+     "year": 2001,
+     "reason": "Combines clever crime plotting with entertainment, similar to Catch Me If You Can.",
+     "hit": false
+    },
+    {
+     "id": 33794,
+     "title": "Batman Begins",
+     "year": 2005,
+     "reason": "Features the gritty action and crime elements you appreciated in No Country for Old Men.",
+     "hit": false
+    },
+    {
+     "id": 48780,
+     "title": "Prestige, The",
+     "year": 2006,
+     "reason": "A captivating drama and mystery that will appeal to fans of suspenseful thrillers like Red Dragon.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Matches your enthusiasm for fast-paced mystery and thriller movies like The Girl with the Dragon Tattoo.",
+     "hit": false
+    },
+    {
+     "id": 16,
+     "title": "Casino",
+     "year": 1995,
+     "reason": "Directly echoes your appreciation for top-tier crime and drama films like Scarface and Goodfellas.",
+     "hit": true
+    },
+    {
+     "id": 54286,
+     "title": "Bourne Ultimatum, The",
+     "year": 2007,
+     "reason": "Provides the high-octane crime and thriller excitement you loved in Collateral and The Departed.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 326,
+   "historyCount": 121,
+   "hiddenCount": 23,
+   "candidateCoverage": 0.1739,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.13043478260869565
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 11218,
+   "inputTokens": 2887,
+   "outputTokens": 577,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Since you loved acclaimed crime dramas like The Departed, you will appreciate this classic masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Given your high ratings for crime and drama epics, this continuation is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Matches your enthusiasm for top-tier crime and drama films like City of God.",
+     "hit": false
+    },
+    {
+     "id": 3578,
+     "title": "Gladiator",
+     "year": 2000,
+     "reason": "Combines action and powerful drama, fitting your praise for Braveheart and Max Manus.",
+     "hit": true
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Aligns with your love for high-stakes action and crime thrillers like The Bourne Ultimatum.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Since you rated The Bourne Ultimatum 5 stars, you will enjoy the start of this thrilling franchise.",
+     "hit": true
+    },
+    {
+     "id": 1208,
+     "title": "Apocalypse Now",
+     "year": 1979,
+     "reason": "Taps into the intense war drama themes found in your favorites like Hotel Rwanda and The Pianist.",
+     "hit": false
+    },
+    {
+     "id": 1704,
+     "title": "Good Will Hunting",
+     "year": 1997,
+     "reason": "Shares the emotional depth and compelling storytelling of your favorite dramas.",
+     "hit": false
+    },
+    {
+     "id": 5989,
+     "title": "Catch Me If You Can",
+     "year": 2002,
+     "reason": "Offers an engaging crime-related narrative that fits your taste for smart biographical dramas.",
+     "hit": false
+    },
+    {
+     "id": 3147,
+     "title": "Green Mile, The",
+     "year": 1999,
+     "reason": "Delivers the powerful emotional resonance present in your top-rated drama films.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 334,
+   "historyCount": 123,
+   "hiddenCount": 6,
+   "candidateCoverage": 0.1667,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.16666666666666666
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1688,
+   "inputTokens": 3042,
+   "outputTokens": 602,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Since you loved Monty Python and the Holy Grail, you will enjoy this fantastic comedy adventure.",
+     "hit": false
+    },
+    {
+     "id": 780,
+     "title": "Independence Day (a.k.a. ID4)",
+     "year": 1996,
+     "reason": "Given your high rating for Terminator 2: Judgment Day, this action-packed sci-fi film is a great match.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "This entertaining adventure blends fantasy and comedy much like Shrek.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Your appreciation of Pulp Fiction suggests you will enjoy this stylish action thriller.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Given your love for The Matrix and mind-bending sci-fi, this thrilling mystery is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "This classic comedy blends sci-fi and fantasy elements similar to Groundhog Day.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Since you enjoyed animated classics like The Lion King, this musical adventure is a wonderful choice.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Your positive rating for O Brother, Where Art Thou? indicates you will appreciate this quirky comedy.",
+     "hit": false
+    },
+    {
+     "id": 1682,
+     "title": "Truman Show, The",
+     "year": 1998,
+     "reason": "This imaginative comedy-drama shares the creative conceptual depth of Being John Malkovich.",
+     "hit": false
+    },
+    {
+     "id": 3114,
+     "title": "Toy Story 2",
+     "year": 1999,
+     "reason": "Fans of Finding Nemo and other animated adventures will love this charming film.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 344,
+   "historyCount": 55,
+   "hiddenCount": 9,
+   "candidateCoverage": 0.1111,
+   "popular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.2222222222222222
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.1111111111111111
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 7046,
+   "inputTokens": 3232,
+   "outputTokens": 522,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "You loved Star Wars: Episode IV - A New Hope, so you will definitely enjoy this iconic sci-fi sequel.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "Given your high ratings for action-packed sci-fi adventures like Total Recall, this dinosaur classic is a great match.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Your love for action and sci-fi hits like The Matrix makes this acclaimed sequel a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Since you enjoyed Star Wars and Back to the Future, this thrilling adventure will fit right into your tastes.",
+     "hit": false
+    },
+    {
+     "id": 4993,
+     "title": "Lord of the Rings: The Fellowship of the Ring, The",
+     "year": 2001,
+     "reason": "You enjoy grand fantasy adventures like Princess Mononoke and Spirited Away, making this an epic choice.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Your appreciation for classic action-adventure films like Back to the Future Part III suggests you will love this.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "This blend of action, comedy, and sci-fi matches the fun tone of movies like Guardians of the Galaxy.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "You gave top ratings to action-packed adventures like Shrek 2, which shares the same entertaining energy.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Your high ratings for complex sci-fi and thriller films like The Matrix and Watchmen make this a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 5349,
+     "title": "Spider-Man",
+     "year": 2002,
+     "reason": "Since you loved comic book adaptations like X-Men and Guardians of the Galaxy, this superhero adventure is ideal.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 350,
+   "historyCount": 32,
+   "hiddenCount": 3,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 18783,
+   "inputTokens": 2431,
+   "outputTokens": 507,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Since you enjoyed Star Wars: Episode IV - A New Hope and Star Wars: Episode VI - Return of the Jedi, you will love this classic sci-fi adventure.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "This film combines the action, sci-fi, and thriller elements you loved in Star Trek: First Contact and Twelve Monkeys.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "Matches your preference for thrilling action-adventure movies like Executive Decision and Star Trek: First Contact.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Delivers the high-octane action and sci-fi excitement you appreciated in Eraser and Star Trek: First Contact.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Fits your love for grand adventure movies like Star Wars: Episode VI - Return of the Jedi.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "A quintessential action and thriller that matches your taste for films like Executive Decision and Eraser.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Combines adventure, comedy, and sci-fi elements that will appeal to fans of Toy Story and Star Wars.",
+     "hit": false
+    },
+    {
+     "id": 780,
+     "title": "Independence Day (a.k.a. ID4)",
+     "year": 1996,
+     "reason": "Features the blockbuster action, adventure, and sci-fi blend you enjoyed in Star Trek: First Contact.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Brings together action, sci-fi, and thriller elements much like your favorites Star Trek: First Contact and Twelve Monkeys.",
+     "hit": false
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "A suspenseful thriller that fits your liking for action and tension-filled stories like Executive Decision.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 357,
+   "historyCount": 306,
+   "hiddenCount": 46,
+   "candidateCoverage": 0.0435,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 15750,
+   "inputTokens": 2827,
+   "outputTokens": 617,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 912,
+     "title": "Casablanca",
+     "year": 1942,
+     "reason": "Fans of classic romance and drama like Gone with the Wind will adore this timeless masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 1193,
+     "title": "One Flew Over the Cuckoo's Nest",
+     "year": 1975,
+     "reason": "This powerful drama shares the emotional depth and brilliant character work found in Dead Poets Society.",
+     "hit": false
+    },
+    {
+     "id": 68157,
+     "title": "Inglourious Basterds",
+     "year": 2009,
+     "reason": "Combines intense war drama with thrilling storytelling, much like Schindler's List and Glory.",
+     "hit": false
+    },
+    {
+     "id": 99114,
+     "title": "Django Unchained",
+     "year": 2012,
+     "reason": "Fans of Tombstone and The Assassination of Jesse James will appreciate this bold western.",
+     "hit": false
+    },
+    {
+     "id": 1278,
+     "title": "Young Frankenstein",
+     "year": 1974,
+     "reason": "If you enjoy clever comedy like Raising Arizona, this classic parody is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 3996,
+     "title": "Crouching Tiger, Hidden Dragon (Wo hu cang long)",
+     "year": 2000,
+     "reason": "Matches the epic scope, drama, and romance seen in Sense and Sensibility.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "A cult-classic comedy with unique characters, appealing to fans of quirky humor like Raising Arizona.",
+     "hit": false
+    },
+    {
+     "id": 1288,
+     "title": "This Is Spinal Tap",
+     "year": 1984,
+     "reason": "Delivers brilliant mockumentary comedy similar to Eddie Murphy Delirious.",
+     "hit": false
+    },
+    {
+     "id": 48394,
+     "title": "Pan's Labyrinth (Laberinto del fauno, El)",
+     "year": 2006,
+     "reason": "Blends dark fantasy and drama in a way that will captivate fans of The Nightmare Before Christmas.",
+     "hit": false
+    },
+    {
+     "id": 750,
+     "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+     "year": 1964,
+     "reason": "A sharp satirical comedy dealing with serious war themes, perfect for fans of Amadeus.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 367,
+   "historyCount": 148,
+   "hiddenCount": 20,
+   "candidateCoverage": 0.05,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 11203,
+   "inputTokens": 2878,
+   "outputTokens": 549,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Matches your love for classic fantasy and romance films like It's a Wonderful Life.",
+     "hit": false
+    },
+    {
+     "id": 1721,
+     "title": "Titanic",
+     "year": 1997,
+     "reason": "Fits your appreciation for epic, highly-rated dramas like Casablanca and Ghost.",
+     "hit": false
+    },
+    {
+     "id": 2858,
+     "title": "American Beauty",
+     "year": 1999,
+     "reason": "Aligns with your preference for critically acclaimed dramas such as Dead Poets Society.",
+     "hit": false
+    },
+    {
+     "id": 4995,
+     "title": "Beautiful Mind, A",
+     "year": 2001,
+     "reason": "Captures the emotional depth and drama found in Finding Forrester and Frequency.",
+     "hit": false
+    },
+    {
+     "id": 539,
+     "title": "Sleepless in Seattle",
+     "year": 1993,
+     "reason": "Reflects your enjoyment of heartwarming romance and comedy hits like Notting Hill.",
+     "hit": false
+    },
+    {
+     "id": 1073,
+     "title": "Willy Wonka & the Chocolate Factory",
+     "year": 1971,
+     "reason": "Brings the wonderful family-friendly fantasy and musical charm of Mary Poppins.",
+     "hit": false
+    },
+    {
+     "id": 3147,
+     "title": "Green Mile, The",
+     "year": 1999,
+     "reason": "Shares the powerful dramatic storytelling you loved in Remember the Titans.",
+     "hit": false
+    },
+    {
+     "id": 4306,
+     "title": "Shrek",
+     "year": 2001,
+     "reason": "Builds on your positive ratings for clever animated comedies like A Bug's Life.",
+     "hit": true
+    },
+    {
+     "id": 597,
+     "title": "Pretty Woman",
+     "year": 1990,
+     "reason": "Fits right in with your affinity for lighthearted romantic comedies like Say Anything...",
+     "hit": false
+    },
+    {
+     "id": 1682,
+     "title": "Truman Show, The",
+     "year": 1998,
+     "reason": "Delivers the imaginative and engaging storytelling seen in Big and Field of Dreams.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 373,
+   "historyCount": 80,
+   "hiddenCount": 10,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 19788,
+   "inputTokens": 2965,
+   "outputTokens": 446,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your high ratings for Sci-Fi and Thriller favorites like Twelve Monkeys, you will enjoy this groundbreaking action-packed classic.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Matches your preference for intense, psychological Drama and Thriller films like Seven and Pulp Fiction.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Aligns with your love for top-tier Crime and Drama masterpieces like The Godfather: Part II and The Shawshank Redemption.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Since you loved suspenseful mysteries like Silence of the Lambs and Seven, this psychological thriller is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Fits your appreciation for high-stakes Action and Thriller classics like Heat and Mission: Impossible.",
+     "hit": false
+    },
+    {
+     "id": 1610,
+     "title": "Hunt for Red October, The",
+     "year": 1990,
+     "reason": "Captures the gripping suspense and thrilling atmosphere of your favorite dramas like Crimson Tide and Heat.",
+     "hit": false
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "A natural choice following your deep appreciation for epic Crime and Drama films like Casino and Goodfellas.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "An essential Crime and Drama classic that shares the gritty appeal of your 5-star favorites like Casino and Pulp Fiction.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Features the sharp dialogue and intense Crime elements you loved in Pulp Fiction and The Usual Suspects.",
+     "hit": false
+    },
+    {
+     "id": 293,
+     "title": "Léon: The Professional (a.k.a. The Professional) (Léon)",
+     "year": 1994,
+     "reason": "Combines Action, Crime, and Drama elements just like your top-rated film Heat.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 385,
+   "historyCount": 160,
+   "hiddenCount": 27,
+   "candidateCoverage": 0.2593,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.037037037037037035
+   },
+   "ok": true,
+   "ai": {
+    "hits": 4,
+    "precision": 0.4,
+    "recall": 0.14814814814814814
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 8290,
+   "inputTokens": 2967,
+   "outputTokens": 487,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Since you loved Blade Runner and The Terminator, this groundbreaking sci-fi action thriller will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Given your high rating for Raiders of the Lost Ark, this continuation of the action-adventure series is a must-watch.",
+     "hit": true
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Your appreciation for dark, mind-bending thrillers like A Clockwork Orange and Fargo makes this an ideal match.",
+     "hit": false
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Since you gave The Godfather a 5-star rating, the continuation of this epic crime drama is a natural choice.",
+     "hit": true
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This classic adventure and sci-fi blend fits your love for imaginative hits like Star Wars and Raiders of the Lost Ark.",
+     "hit": true
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Your strong preference for gritty crime dramas and action thrillers like The Terminator and Fargo aligns well with this film.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Given your love for complex sci-fi thrillers like Blade Runner, this cerebral action movie will thoroughly engage you.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Since you loved crime masterpieces like The Godfather and Fargo, this classic Martin Scorsese film is right up your alley.",
+     "hit": true
+    },
+    {
+     "id": 7361,
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "reason": "Your appreciation for imaginative, romantic sci-fi films makes this emotionally resonant drama a great fit.",
+     "hit": false
+    },
+    {
+     "id": 4878,
+     "title": "Donnie Darko",
+     "year": 2001,
+     "reason": "Given your fondness for atmospheric sci-fi and mystery like Blade Runner, this cult classic will appeal to your tastes.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 400,
+   "historyCount": 34,
+   "hiddenCount": 9,
+   "candidateCoverage": 0.6667,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.1111111111111111
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.1111111111111111
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.2222222222222222
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 10772,
+   "inputTokens": 2867,
+   "outputTokens": 605,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Since you loved The Godfather, you will appreciate this brilliant continuation of the iconic crime saga.",
+     "hit": true
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Given your high rating for Pulp Fiction, this masterclass in crime and drama is a perfect match.",
+     "hit": true
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Your love for intense crime thrillers like The Usual Suspects makes this gritty classic a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Combines action and sci-fi elements brilliantly, similar to your enjoyment of The Matrix and Blade Runner.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "A phenomenal sci-fi action film that fits right in with your preference for Die Hard and The Matrix.",
+     "hit": false
+    },
+    {
+     "id": 1200,
+     "title": "Aliens",
+     "year": 1986,
+     "reason": "This action-packed sci-fi thriller matches your enthusiasm for Star Wars and Blade Runner.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Features the high-octane action and crime themes you praised in Fight Club and Pulp Fiction.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "A gripping thriller with nonstop action that will appeal to fans of The Dark Knight and Die Hard.",
+     "hit": false
+    },
+    {
+     "id": 33794,
+     "title": "Batman Begins",
+     "year": 2005,
+     "reason": "Since you loved The Dark Knight, this preceding chapter offers the same gritty action and crime drama.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Captures the same thrilling adventure spirit as Raiders of the Lost Ark, which you rated highly.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 412,
+   "historyCount": 81,
+   "hiddenCount": 12,
+   "candidateCoverage": 0.1667,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.08333333333333333
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.08333333333333333
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 14480,
+   "inputTokens": 2914,
+   "outputTokens": 575,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you loved powerful dramas like Cool Hand Luke, you will appreciate this brilliant crime and prison drama.",
+     "hit": false
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Your high rating for Chinatown shows your love for classic crime masterpieces.",
+     "hit": true
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Given your appreciation for gritty crime stories like L.A. Confidential, this classic is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 380,
+     "title": "True Lies",
+     "year": 1994,
+     "reason": "This blends action, comedy, and romance just like your favorites such as North by Northwest.",
+     "hit": false
+    },
+    {
+     "id": 377,
+     "title": "Speed",
+     "year": 1994,
+     "reason": "Matches your taste for intense thrillers with great action like Hunt for Red October, The.",
+     "hit": false
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "Your fondness for clever comedies like Young Frankenstein and When Harry Met Sally... makes this a great fit.",
+     "hit": false
+    },
+    {
+     "id": 539,
+     "title": "Sleepless in Seattle",
+     "year": 1993,
+     "reason": "Since you love romantic comedies like When Harry Met Sally..., you will enjoy this heartwarming romance.",
+     "hit": false
+    },
+    {
+     "id": 349,
+     "title": "Clear and Present Danger",
+     "year": 1994,
+     "reason": "Fits your enthusiasm for thrilling action films like Hunt for Red October, The.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Combines comedy and crime brilliantly, appealing to your taste for films like The Sting.",
+     "hit": false
+    },
+    {
+     "id": 912,
+     "title": "Casablanca",
+     "year": 1942,
+     "reason": "Your love for classic romantic dramas like His Girl Friday and Ninotchka makes this timeless film ideal.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 418,
+   "historyCount": 74,
+   "hiddenCount": 12,
+   "candidateCoverage": 0.1667,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.08333333333333333
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.08333333333333333
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 7798,
+   "inputTokens": 3071,
+   "outputTokens": 607,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Matches your love for mind-bending sci-fi and thrillers like Donnie Darko and Eternal Sunshine of the Spotless Mind.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Appeals to your appreciation for masterclass crime dramas like The Shawshank Redemption and Fight Club.",
+     "hit": false
+    },
+    {
+     "id": 2858,
+     "title": "American Beauty",
+     "year": 1999,
+     "reason": "Resonates with your taste for acclaimed character-driven dramas such as Dead Poets Society and Good Will Hunting.",
+     "hit": false
+    },
+    {
+     "id": 47,
+     "title": "Seven (a.k.a. Se7en)",
+     "year": 1995,
+     "reason": "Aligns with your preference for dark, suspenseful thrillers like Taxi Driver and Psycho.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Combines crime and dark comedy elements in a way similar to your favorite Trainspotting.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Satisfies your interest in atmospheric mysteries with deep psychological drama elements like Donnie Darko.",
+     "hit": false
+    },
+    {
+     "id": 1193,
+     "title": "One Flew Over the Cuckoo's Nest",
+     "year": 1975,
+     "reason": "A profound drama that fits your high ratings for powerful character studies like Dead Poets Society.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "A gritty crime thriller that matches your fondness for intense films like Fight Club and The Usual Suspects.",
+     "hit": false
+    },
+    {
+     "id": 1221,
+     "title": "Godfather: Part II, The",
+     "year": 1974,
+     "reason": "Extends the epic crime drama storytelling you enjoyed so much in The Shawshank Redemption.",
+     "hit": false
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "Delivers the gripping crime and drama tension you loved in The Usual Suspects and Fight Club.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 426,
+   "historyCount": 70,
+   "hiddenCount": 10,
+   "candidateCoverage": 0.3,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 19935,
+   "inputTokens": 3042,
+   "outputTokens": 579,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1,
+     "title": "Toy Story",
+     "year": 1995,
+     "reason": "You will love this animated classic because you gave top ratings to Monsters, Inc. and Finding Nemo.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "This animated musical fits your love for high-rated family adventures like The Lion King.",
+     "hit": true
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This fun adventure matches your enthusiasm for lighthearted fantasy and sci-fi hits like Serenity.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "It delivers the thrilling fantasy and adventure elements you enjoyed in The Princess Bride.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "This action-comedy blends sci-fi and humor similarly to your favorites like Lilo & Stitch.",
+     "hit": false
+    },
+    {
+     "id": 1073,
+     "title": "Willy Wonka & the Chocolate Factory",
+     "year": 1971,
+     "reason": "This whimsical fantasy fits your preference for imaginative children's and family films.",
+     "hit": false
+    },
+    {
+     "id": 1704,
+     "title": "Good Will Hunting",
+     "year": 1997,
+     "reason": "A powerful drama that aligns with your appreciation for emotionally resonant films like Dangerous Minds.",
+     "hit": false
+    },
+    {
+     "id": 539,
+     "title": "Sleepless in Seattle",
+     "year": 1993,
+     "reason": "This touching romance matches your fondness for heartfelt romantic comedies like While You Were Sleeping.",
+     "hit": true
+    },
+    {
+     "id": 2918,
+     "title": "Ferris Bueller's Day Off",
+     "year": 1986,
+     "reason": "You will enjoy this classic comedy given your high ratings for films like Juno.",
+     "hit": false
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "This clever comedy and fantasy mix complements your love for upbeat romantic comedies.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 434,
+   "historyCount": 186,
+   "hiddenCount": 18,
+   "candidateCoverage": 0.4444,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05555555555555555
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.05555555555555555
+   },
+   "ok": true,
+   "ai": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.16666666666666666
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 16579,
+   "inputTokens": 3029,
+   "outputTokens": 540,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Given your love for complex sci-fi thrillers like Donnie Darko and Blade Runner, this mind-bending sci-fi action film is a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Since you rated sci-fi action classics like Aliens and Blade Runner with 5 stars, this masterpiece will thrill you.",
+     "hit": true
+    },
+    {
+     "id": 924,
+     "title": "2001: A Space Odyssey",
+     "year": 1968,
+     "reason": "Your appreciation for visionary sci-fi masterpieces like Alien and Blade Runner makes this classic an essential watch.",
+     "hit": true
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Matches your enthusiasm for grand adventure films like Star Wars and Jurassic Park.",
+     "hit": false
+    },
+    {
+     "id": 1653,
+     "title": "Gattaca",
+     "year": 1997,
+     "reason": "Fans of thought-provoking sci-fi thrillers like District 9 and Children of Men will deeply appreciate this gripping drama.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Your high ratings for intricate mystery and thriller films like Fargo suggest you will love this masterful crime puzzle.",
+     "hit": false
+    },
+    {
+     "id": 1682,
+     "title": "Truman Show, The",
+     "year": 1998,
+     "reason": "Combines comedy and high-concept sci-fi themes reminiscent of your favorite imaginative films like Groundhog Day.",
+     "hit": false
+    },
+    {
+     "id": 2997,
+     "title": "Being John Malkovich",
+     "year": 1999,
+     "reason": "Matches your taste for surreal, highly imaginative comedies and dramas like Donnie Darko and Groundhog Day.",
+     "hit": false
+    },
+    {
+     "id": 1206,
+     "title": "Clockwork Orange, A",
+     "year": 1971,
+     "reason": "Aligns with your appreciation for dark, provocative sci-fi and drama classics like Blade Runner and Alien.",
+     "hit": true
+    },
+    {
+     "id": 2692,
+     "title": "Run Lola Run (Lola rennt)",
+     "year": 1998,
+     "reason": "Delivers the high-octane pacing and thrilling action found in your favorite movies like Children of Men.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 444,
+   "historyCount": 33,
+   "hiddenCount": 4,
+   "candidateCoverage": 0.25,
+   "popular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.5
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.25
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 3429,
+   "inputTokens": 2616,
+   "outputTokens": 608,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Since you loved Pulp Fiction and Seven, you will enjoy the dark psychological themes and thrilling narrative of this classic.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Given your high ratings for crime dramas like Casino and The Usual Suspects, this masterpiece is a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Your appreciation for crime and comedy blends seamlessly into the brilliant tone of this film.",
+     "hit": false
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "Your love for crime classics like Pulp Fiction and Casino means you will thoroughly enjoy this gritty masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "Given how much you enjoyed complex thrillers like Seven and The Usual Suspects, this unique puzzle of a film will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 1617,
+     "title": "L.A. Confidential",
+     "year": 1997,
+     "reason": "This gritty mystery and crime drama matches the high standards of your favorites like Taxi Driver and The Usual Suspects.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Since you rated Pulp Fiction and Heat highly, you will appreciate this intense crime thriller.",
+     "hit": false
+    },
+    {
+     "id": 2329,
+     "title": "American History X",
+     "year": 1998,
+     "reason": "Your high regard for powerful crime and drama films like The Shawshank Redemption makes this a compelling choice.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Given your fondness for suspenseful mysteries like Seven and The Silence of the Lambs, this psychological thriller is ideal.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combining action, crime, and thriller elements, this will appeal to you just like Heat and The Usual Suspects.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 453,
+   "historyCount": 248,
+   "hiddenCount": 51,
+   "candidateCoverage": 0.2157,
+   "popular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.0392156862745098
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.0196078431372549
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 5615,
+   "inputTokens": 2989,
+   "outputTokens": 503,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "You loved sci-fi comedies like Galaxy Quest and Dude, Where's My Car?, so this time-travel adventure is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "This classic features the wonderful mix of adventure, comedy, and romance found in your favorite films like 10 Things I Hate About You.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "Since you enjoyed action-comedies like Austin Powers, this swashbuckling adventure packed with humor will definitely entertain you.",
+     "hit": false
+    },
+    {
+     "id": 1517,
+     "title": "Austin Powers: International Man of Mystery",
+     "year": 1997,
+     "reason": "You gave top ratings to the sequel, so you will surely love this hilarious first installment in the spy comedy series.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "This iconic sci-fi comedy matches your love for lighthearted, supernatural fun like The Mask and Monty Python and the Holy Grail.",
+     "hit": false
+    },
+    {
+     "id": 6377,
+     "title": "Finding Nemo",
+     "year": 2003,
+     "reason": "You consistently rated animated comedies like Toy Story and Aladdin 5 stars, making this family-friendly adventure a safe bet.",
+     "hit": false
+    },
+    {
+     "id": 4886,
+     "title": "Monsters, Inc.",
+     "year": 2001,
+     "reason": "Given your high ratings for animated comedies like Toy Story 2, you will enjoy this witty and heartwarming adventure.",
+     "hit": false
+    },
+    {
+     "id": 8961,
+     "title": "Incredibles, The",
+     "year": 2004,
+     "reason": "This film combines action, comedy, and animation in a way that aligns with your glowing reviews of Toy Story and Rush Hour 2.",
+     "hit": false
+    },
+    {
+     "id": 2918,
+     "title": "Ferris Bueller's Day Off",
+     "year": 1986,
+     "reason": "As a fan of classic comedies like Cool Runnings and Dumb & Dumber, you'll appreciate this iconic comedic masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 2797,
+     "title": "Big",
+     "year": 1988,
+     "reason": "This heartwarming fantasy comedy shares the whimsical charm of your favorite movies like Pleasantville and Toy Story.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 460,
+   "historyCount": 65,
+   "hiddenCount": 16,
+   "candidateCoverage": 0.1875,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.0625
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.0625
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 15811,
+   "inputTokens": 2851,
+   "outputTokens": 422,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "This classic sci-fi adventure matches your high rating for Serenity.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Matches your appreciation for gritty action and crime thrillers like The Matrix and Inception.",
+     "hit": false
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "A fantastic mystery thriller that aligns with your love for mind-bending films like The Prestige and Inception.",
+     "hit": false
+    },
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Continues the thrilling sci-fi adventure themes you loved in Serenity.",
+     "hit": false
+    },
+    {
+     "id": 593,
+     "title": "Silence of the Lambs, The",
+     "year": 1991,
+     "reason": "An exceptional crime thriller that fits your praise for Inside Man and Se7en.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "A brilliant crime mystery that matches your enthusiasm for The Bourne Identity and Sherlock Holmes.",
+     "hit": false
+    },
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "An iconic action-adventure sci-fi film that shares the excitement of Children of Men.",
+     "hit": false
+    },
+    {
+     "id": 7361,
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "reason": "Blends drama, romance, and sci-fi elements just like Another Earth and Donnie Darko.",
+     "hit": false
+    },
+    {
+     "id": 33794,
+     "title": "Batman Begins",
+     "year": 2005,
+     "reason": "A dark, action-packed crime drama that aligns with your high rating for V for Vendetta.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Delivers high-octane action and crime thrills fitting for a fan of Fight Club.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 475,
+   "historyCount": 124,
+   "hiddenCount": 30,
+   "candidateCoverage": 0.6333,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.03333333333333333
+   },
+   "genrePopular": {
+    "hits": 3,
+    "precision": 0.3,
+    "recall": 0.1
+   },
+   "ok": true,
+   "ai": {
+    "hits": 5,
+    "precision": 0.5,
+    "recall": 0.16666666666666666
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 22558,
+   "inputTokens": 3012,
+   "outputTokens": 623,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 480,
+     "title": "Jurassic Park",
+     "year": 1993,
+     "reason": "Since you loved Star Wars: Episode V - The Empire Strikes Back, this thrilling sci-fi adventure is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Your high rating for District 9 suggests you will enjoy this mind-bending sci-fi thriller.",
+     "hit": false
+    },
+    {
+     "id": 2628,
+     "title": "Star Wars: Episode I - The Phantom Menace",
+     "year": 1999,
+     "reason": "Given how much you enjoyed Star Wars: Episode IV - A New Hope, this space adventure will fit right in.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Your appreciation for Lord of the Rings: The Fellowship of the Ring makes this fantasy adventure a great match.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Since you love Indiana Jones and the Last Crusade, you will enjoy this classic adventure.",
+     "hit": true
+    },
+    {
+     "id": 2115,
+     "title": "Indiana Jones and the Temple of Doom",
+     "year": 1984,
+     "reason": "Given your 5-star rating for Raiders of the Lost Ark, this action-packed adventure is a perfect choice.",
+     "hit": true
+    },
+    {
+     "id": 1527,
+     "title": "Fifth Element, The",
+     "year": 1997,
+     "reason": "Your love for Thor and other sci-fi adventures means you will appreciate this visually stunning movie.",
+     "hit": true
+    },
+    {
+     "id": 68954,
+     "title": "Up",
+     "year": 2009,
+     "reason": "Since you enjoyed animated adventures like Spirited Away, this heartwarming film is a great pick.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Your enthusiasm for fantasy adventures like Howl's Moving Castle makes this animated classic a strong recommendation.",
+     "hit": true
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Given your high ratings for action-packed sci-fi films like Spider-Man, you will love this comedy.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 488,
+   "historyCount": 88,
+   "hiddenCount": 15,
+   "candidateCoverage": 0.2,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.06666666666666667
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.06666666666666667
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 14180,
+   "inputTokens": 2932,
+   "outputTokens": 649,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 356,
+     "title": "Forrest Gump",
+     "year": 1994,
+     "reason": "Since you loved acclaimed dramas like The Shawshank Redemption and Schindler's List, this touching drama and romance will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Given your high ratings for adventure and comedy classics like Monty Python and the Holy Grail, this sci-fi adventure is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 588,
+     "title": "Aladdin",
+     "year": 1992,
+     "reason": "Your love for animated adventures and musicals like Shrek and Singin' in the Rain makes this Disney classic a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 1265,
+     "title": "Groundhog Day",
+     "year": 1993,
+     "reason": "Since you enjoyed witty romantic comedies like The Importance of Being Earnest, you will love this clever comedy and fantasy blend.",
+     "hit": false
+    },
+    {
+     "id": 539,
+     "title": "Sleepless in Seattle",
+     "year": 1993,
+     "reason": "You rated romantic comedies and dramas like Emma and Chocolat with 5 stars, making this heartwarming romance a great choice.",
+     "hit": false
+    },
+    {
+     "id": 1073,
+     "title": "Willy Wonka & the Chocolate Factory",
+     "year": 1971,
+     "reason": "Given your appreciation for fantastical family favorites like Shrek and Finding Nemo, this whimsical musical comedy is ideal for you.",
+     "hit": false
+    },
+    {
+     "id": 1704,
+     "title": "Good Will Hunting",
+     "year": 1997,
+     "reason": "Your high praise for powerful dramas like To Kill a Mockingbird and The Shawshank Redemption suggests you will appreciate this emotional masterpiece.",
+     "hit": true
+    },
+    {
+     "id": 2987,
+     "title": "Who Framed Roger Rabbit?",
+     "year": 1988,
+     "reason": "Since you loved creative animation and comedy hits like Monsters, Inc., this inventive blend of animation and mystery will delight you.",
+     "hit": false
+    },
+    {
+     "id": 7361,
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "reason": "Your taste for acclaimed romance and drama films like Amelie makes this unique and touching romance a wonderful option.",
+     "hit": false
+    },
+    {
+     "id": 364,
+     "title": "Lion King, The",
+     "year": 1994,
+     "reason": "Given how much you enjoyed animated adventures like Finding Nemo and Shrek, this epic musical drama is sure to please.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 497,
+   "historyCount": 40,
+   "hiddenCount": 6,
+   "candidateCoverage": 0.5,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.16666666666666666
+   },
+   "ok": false,
+   "error": "AI provider returned HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  },
+  {
+   "userId": 510,
+   "historyCount": 86,
+   "hiddenCount": 5,
+   "candidateCoverage": 0.2,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 13665,
+   "inputTokens": 3031,
+   "outputTokens": 606,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you loved powerful dramas like All About Eve, this acclaimed crime drama will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your high rating for Touch of Evil makes this stylish crime thriller and dark comedy a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Given your appreciation for crime and drama in movies like Papillon, this classic masterpiece is a must-watch.",
+     "hit": true
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "You enjoyed Raiders of the Lost Ark, so this thrilling adventure will deliver the same excitement.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Since you liked Batman Begins and gritty crime thrillers like Die Hard, this action-packed sequel will thrill you.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "Your love for fun comedies and adventures like Pee-wee's Big Adventure makes this a great choice.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Combining crime, dark comedy, and thriller elements, this film fits your praise for Touch of Evil and Rushmore.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Given your fondness for mystery and suspense in The Exorcist, this psychological thriller will keep you hooked.",
+     "hit": false
+    },
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Your appreciation for classic comedy and adventure will align well with this beloved fantasy romance.",
+     "hit": false
+    },
+    {
+     "id": 1240,
+     "title": "Terminator, The",
+     "year": 1984,
+     "reason": "Since you rated Die Hard and action-thrillers highly, this sci-fi classic will be right up your alley.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 521,
+   "historyCount": 32,
+   "hiddenCount": 3,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 17597,
+   "inputTokens": 2477,
+   "outputTokens": 725,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Given your high ratings for crime and thriller films like Fargo (1996) and Heat (1995), you will love this classic crime masterpiece.",
+     "hit": false
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Since you rated powerful dramas like Dead Man Walking (1995) and Nixon (1995) highly, this critically acclaimed drama is a great fit.",
+     "hit": false
+    },
+    {
+     "id": 593,
+     "title": "Silence of the Lambs, The",
+     "year": 1991,
+     "reason": "Your appreciation for intense thrillers like Primal Fear (1996) and Seven (a.k.a. Se7en) (1995) makes this psychological thriller a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Given your preference for mystery and crime stories like Primal Fear (1996), this intricate puzzle will keep you guessing.",
+     "hit": false
+    },
+    {
+     "id": 457,
+     "title": "Fugitive, The",
+     "year": 1993,
+     "reason": "Since you enjoyed high-octane thrillers like The Rock (1996) and Mission: Impossible (1996), this gripping chase movie will excite you.",
+     "hit": false
+    },
+    {
+     "id": 1036,
+     "title": "Die Hard",
+     "year": 1988,
+     "reason": "Your love for action-packed thrillers like Heat (1995) and The Rock (1996) means you'll thoroughly enjoy this iconic action film.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your taste for action and sci-fi adventures like Independence Day (1996), this groundbreaking sci-fi thriller is a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 2762,
+     "title": "Sixth Sense, The",
+     "year": 1999,
+     "reason": "Since you enjoyed mystery and thriller elements in films like Primal Fear (1996), this supernatural thriller's twist will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 356,
+     "title": "Forrest Gump",
+     "year": 1994,
+     "reason": "Your appreciation for heartwarming dramas like Phenomenon (1996) and The Postman (1994) makes this beloved classic a great choice.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Given your high ratings for espionage and action thrillers like Mission: Impossible (1996), this sleek spy thriller will suit your tastes.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 528,
+   "historyCount": 58,
+   "hiddenCount": 5,
+   "candidateCoverage": 0.6,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "genrePopular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "ok": true,
+   "ai": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.2
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 20794,
+   "inputTokens": 3052,
+   "outputTokens": 653,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Given your high ratings for The Matrix and The Dark Knight, you will love the intense action, crime, and thrilling psychological drama of this film.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Since you loved The Matrix and The Dark Knight, this mind-bending sci-fi action thriller will captivate you with its complex plot.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "Your fondness for crime and thriller masterpieces like The Departed and Pulp Fiction makes this mystery classic a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given how much you enjoyed powerful dramas like Good Will Hunting and Forrest Gump, this acclaimed drama is a perfect match.",
+     "hit": false
+    },
+    {
+     "id": 858,
+     "title": "Godfather, The",
+     "year": 1972,
+     "reason": "Since you rated crime classics like Goodfellas and The Departed so highly, this legendary mob drama is essential for your watchlist.",
+     "hit": false
+    },
+    {
+     "id": 6,
+     "title": "Heat",
+     "year": 1995,
+     "reason": "Your love for top-tier crime thrillers like Die Hard and Ronin ensures you will enjoy this tense action-packed cat-and-mouse game.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Given your appreciation for gritty crime movies like Pulp Fiction and Snatch, this stylish crime thriller will fit your taste.",
+     "hit": false
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Since you enjoy dark crime and comedy blends like Snatch and Trainspotting, this acclaimed thriller will appeal to you.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Your enthusiasm for high-octane action thrillers like Ronin and The Fugitive makes this spy thriller a great choice.",
+     "hit": true
+    },
+    {
+     "id": 4963,
+     "title": "Ocean's Eleven",
+     "year": 2001,
+     "reason": "Given your high ratings for crime and heist-oriented movies like Snatch and The Wolf of Wall Street, you will enjoy this slick caper.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 541,
+   "historyCount": 69,
+   "hiddenCount": 4,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 5069,
+   "inputTokens": 2979,
+   "outputTokens": 647,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 260,
+     "title": "Star Wars: Episode IV - A New Hope",
+     "year": 1977,
+     "reason": "You loved sci-fi adventure films like Stargate and Star Trek: Generations, making this classic a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1196,
+     "title": "Star Wars: Episode V - The Empire Strikes Back",
+     "year": 1980,
+     "reason": "Given your high ratings for action-packed sci-fi adventures like Jurassic Park, you will enjoy this thrilling sequel.",
+     "hit": false
+    },
+    {
+     "id": 1210,
+     "title": "Star Wars: Episode VI - Return of the Jedi",
+     "year": 1983,
+     "reason": "This epic conclusion matches your enthusiasm for grand sci-fi adventures like Stargate.",
+     "hit": false
+    },
+    {
+     "id": 1198,
+     "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark)",
+     "year": 1981,
+     "reason": "Your fondness for high-stakes adventure films like Mission: Impossible suggests you will love this classic.",
+     "hit": false
+    },
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Combining action, sci-fi, and thrilling mysteries, this aligns well with your appreciation for hits like The Fugitive.",
+     "hit": false
+    },
+    {
+     "id": 2028,
+     "title": "Saving Private Ryan",
+     "year": 1998,
+     "reason": "Since you rated war dramas like Braveheart and Crimson Tide with 5 stars, this powerful film is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 1270,
+     "title": "Back to the Future",
+     "year": 1985,
+     "reason": "This beloved adventure and sci-fi comedy fits your taste for entertaining crowd-pleasers like Jurassic Park.",
+     "hit": false
+    },
+    {
+     "id": 1291,
+     "title": "Indiana Jones and the Last Crusade",
+     "year": 1989,
+     "reason": "Your love for action-adventure favorites like GoldenEye makes this trilogy installment a natural choice.",
+     "hit": false
+    },
+    {
+     "id": 733,
+     "title": "Rock, The",
+     "year": 1996,
+     "reason": "You enjoyed fast-paced action thrillers like The Fugitive and In the Line of Fire, which parallels this film's intensity.",
+     "hit": false
+    },
+    {
+     "id": 150,
+     "title": "Apollo 13",
+     "year": 1995,
+     "reason": "Your appreciation for gripping drama and adventure like The Fugitive and Jurassic Park points straight to this tense historical drama.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 553,
+   "historyCount": 66,
+   "hiddenCount": 13,
+   "candidateCoverage": 0.4615,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.15384615384615385
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 1728,
+   "inputTokens": 2670,
+   "outputTokens": 510,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "Given your high ratings for crime and drama masterpieces like The Godfather and Pulp Fiction, you will love this classic.",
+     "hit": false
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "This gritty crime thriller aligns with your fondness for action-packed crime films like Heat and The Departed.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "Your appreciation for complex thrillers and sci-fi like Twelve Monkeys makes this mind-bending movie a great match.",
+     "hit": false
+    },
+    {
+     "id": 1089,
+     "title": "Reservoir Dogs",
+     "year": 1992,
+     "reason": "Since you loved Pulp Fiction and Goodfellas, this classic crime drama will undoubtedly appeal to your tastes.",
+     "hit": true
+    },
+    {
+     "id": 4226,
+     "title": "Memento",
+     "year": 2000,
+     "reason": "This intricate thriller fits your preference for suspenseful mysteries with clever plots like Twelve Monkeys.",
+     "hit": false
+    },
+    {
+     "id": 6874,
+     "title": "Kill Bill: Vol. 1",
+     "year": 2003,
+     "reason": "Your high ratings for Pulp Fiction and Snatch suggest you will enjoy this stylish, action-heavy crime film.",
+     "hit": false
+    },
+    {
+     "id": 2329,
+     "title": "American History X",
+     "year": 1998,
+     "reason": "This powerful drama matches your taste for intense, character-driven crime and drama films like American Beauty.",
+     "hit": false
+    },
+    {
+     "id": 1617,
+     "title": "L.A. Confidential",
+     "year": 1997,
+     "reason": "Given your love for gritty crime and thriller movies like L.A. Confidential's contemporaries, this is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 4963,
+     "title": "Ocean's Eleven",
+     "year": 2001,
+     "reason": "Your enjoyment of clever crime movies like Snatch and Inside Man makes this stylish heist film a natural fit.",
+     "hit": true
+    },
+    {
+     "id": 33794,
+     "title": "Batman Begins",
+     "year": 2005,
+     "reason": "This dark action-thriller complements your fondness for intense crime stories and gritty blockbusters like Fight Club.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 564,
+   "historyCount": 125,
+   "hiddenCount": 19,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 8531,
+   "inputTokens": 2891,
+   "outputTokens": 672,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 1197,
+     "title": "Princess Bride, The",
+     "year": 1987,
+     "reason": "Since you loved comedies with romantic elements like When Harry Met Sally... and The Proposal, you will enjoy this classic adventure comedy.",
+     "hit": false
+    },
+    {
+     "id": 1580,
+     "title": "Men in Black (a.k.a. MIB)",
+     "year": 1997,
+     "reason": "Your high ratings for action-comedies like Talladega Nights and The Other Guys suggest you will love this sci-fi comedy.",
+     "hit": false
+    },
+    {
+     "id": 6539,
+     "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+     "year": 2003,
+     "reason": "Given your appreciation for fun action-comedies such as Ride Along, this blockbuster adventure comedy fits your taste perfectly.",
+     "hit": false
+    },
+    {
+     "id": 2716,
+     "title": "Ghostbusters (a.k.a. Ghost Busters)",
+     "year": 1984,
+     "reason": "Your love for classic comedies like Groundhog Day makes this supernatural comedy a great match for you.",
+     "hit": false
+    },
+    {
+     "id": 1527,
+     "title": "Fifth Element, The",
+     "year": 1997,
+     "reason": "You enjoyed sci-fi comedies like Back to the Future, so this action-packed sci-fi comedy will appeal to your tastes.",
+     "hit": false
+    },
+    {
+     "id": 4306,
+     "title": "Shrek",
+     "year": 2001,
+     "reason": "Your strong preference for lighthearted comedies like We're the Millers and Step Brothers aligns well with this animated comedy.",
+     "hit": false
+    },
+    {
+     "id": 2918,
+     "title": "Ferris Bueller's Day Off",
+     "year": 1986,
+     "reason": "Since you rated comedies like The Breakfast Club highly, you will surely enjoy this iconic comedy.",
+     "hit": false
+    },
+    {
+     "id": 1732,
+     "title": "Big Lebowski, The",
+     "year": 1998,
+     "reason": "Your enjoyment of crime-infused comedies like We're the Millers makes this quirky comedy a great fit.",
+     "hit": false
+    },
+    {
+     "id": 1136,
+     "title": "Monty Python and the Holy Grail",
+     "year": 1975,
+     "reason": "Your high ratings for hilarious comedies like Anchorman and Step Brothers indicate you will love this classic absurd comedy.",
+     "hit": false
+    },
+    {
+     "id": 2683,
+     "title": "Austin Powers: The Spy Who Shagged Me",
+     "year": 1999,
+     "reason": "Given your affinity for silly, high-energy comedies like The Dictator and Step Brothers, this spoof is right up your alley.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 577,
+   "historyCount": 128,
+   "hiddenCount": 14,
+   "candidateCoverage": 0,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": true,
+   "ai": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 17071,
+   "inputTokens": 2992,
+   "outputTokens": 644,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 2571,
+     "title": "Matrix, The",
+     "year": 1999,
+     "reason": "Given your love for sci-fi action classics like Jurassic Park and Star Wars, this mind-bending sci-fi masterpiece is a must-watch.",
+     "hit": false
+    },
+    {
+     "id": 589,
+     "title": "Terminator 2: Judgment Day",
+     "year": 1991,
+     "reason": "Your high ratings for action-packed sci-fi films like Jurassic Park make this thrilling sequel a perfect fit.",
+     "hit": false
+    },
+    {
+     "id": 3578,
+     "title": "Gladiator",
+     "year": 2000,
+     "reason": "Since you thoroughly enjoyed epic historical dramas and action movies like Ben-Hur and Saving Private Ryan, this will captivate you.",
+     "hit": false
+    },
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Your appreciation for gripping crime dramas like The Godfather and The Shawshank Redemption suggests you will enjoy this iconic film.",
+     "hit": false
+    },
+    {
+     "id": 150,
+     "title": "Apollo 13",
+     "year": 1995,
+     "reason": "Given your fondness for high-stakes historical and dramatic adventures like Saving Private Ryan and The Great Escape, this is a great choice.",
+     "hit": false
+    },
+    {
+     "id": 10,
+     "title": "GoldenEye",
+     "year": 1995,
+     "reason": "You rated spy thrillers like Goldfinger and Dr. No highly, so this exciting James Bond installment is right up your alley.",
+     "hit": false
+    },
+    {
+     "id": 7153,
+     "title": "Lord of the Rings: The Return of the King, The",
+     "year": 2003,
+     "reason": "Your love for grand adventure epics like Star Wars and Ben-Hur makes this fantasy masterpiece a wonderful match.",
+     "hit": false
+    },
+    {
+     "id": 2959,
+     "title": "Fight Club",
+     "year": 1999,
+     "reason": "Given your appreciation for intense drama and crime thrillers like Heat and The Shawshank Redemption, this gritty film appeals to your tastes.",
+     "hit": false
+    },
+    {
+     "id": 5418,
+     "title": "Bourne Identity, The",
+     "year": 2002,
+     "reason": "Since you enjoy action-packed thrillers like Lethal Weapon and Heat, this fast-paced spy film will keep you hooked.",
+     "hit": false
+    },
+    {
+     "id": 648,
+     "title": "Mission: Impossible",
+     "year": 1996,
+     "reason": "Your enthusiasm for classic action-adventure thrillers like North by Northwest and Goldfinger makes this suspenseful film an ideal choice.",
+     "hit": false
+    }
+   ]
+  },
+  {
+   "userId": 585,
+   "historyCount": 48,
+   "hiddenCount": 12,
+   "candidateCoverage": 0.5833,
+   "popular": {
+    "hits": 1,
+    "precision": 0.1,
+    "recall": 0.08333333333333333
+   },
+   "genrePopular": {
+    "hits": 2,
+    "precision": 0.2,
+    "recall": 0.16666666666666666
+   },
+   "ok": true,
+   "ai": {
+    "hits": 5,
+    "precision": 0.5,
+    "recall": 0.4166666666666667
+   },
+   "returnedByModel": 10,
+   "accepted": 10,
+   "hallucinated": 0,
+   "otherInvalid": 0,
+   "latencyMs": 7255,
+   "inputTokens": 2695,
+   "outputTokens": 564,
+   "costUsd": 0,
+   "rawRecommendations": [
+    {
+     "id": 296,
+     "title": "Pulp Fiction",
+     "year": 1994,
+     "reason": "Matches your high ratings for crime and thriller masterpieces like Reservoir Dogs and Snatch.",
+     "hit": true
+    },
+    {
+     "id": 1213,
+     "title": "Goodfellas",
+     "year": 1990,
+     "reason": "An essential crime drama that aligns with your love for The Godfather and Casino.",
+     "hit": true
+    },
+    {
+     "id": 58559,
+     "title": "Dark Knight, The",
+     "year": 2008,
+     "reason": "Combines action, crime, and drama elements similar to your favorite gritty thrillers.",
+     "hit": true
+    },
+    {
+     "id": 48516,
+     "title": "Departed, The",
+     "year": 2006,
+     "reason": "A top-tier crime and drama film that fits your preference for American Gangster.",
+     "hit": true
+    },
+    {
+     "id": 608,
+     "title": "Fargo",
+     "year": 1996,
+     "reason": "Features the dark comedy and crime themes you enjoyed in movies like The Big Lebowski.",
+     "hit": false
+    },
+    {
+     "id": 318,
+     "title": "Shawshank Redemption, The",
+     "year": 1994,
+     "reason": "A phenomenal drama that matches the high quality of your 5-star favorites.",
+     "hit": false
+    },
+    {
+     "id": 593,
+     "title": "Silence of the Lambs, The",
+     "year": 1991,
+     "reason": "A gripping crime thriller that appeals to your taste for suspenseful mysteries like Shutter Island.",
+     "hit": false
+    },
+    {
+     "id": 50,
+     "title": "Usual Suspects, The",
+     "year": 1995,
+     "reason": "A brilliant crime mystery that will satisfy your appreciation for intricate storytelling.",
+     "hit": false
+    },
+    {
+     "id": 6,
+     "title": "Heat",
+     "year": 1995,
+     "reason": "A stellar action-crime-thriller pairing that fits right in with your 5-star favorites.",
+     "hit": false
+    },
+    {
+     "id": 79132,
+     "title": "Inception",
+     "year": 2010,
+     "reason": "A mind-bending action thriller that matches your fondness for intelligent, suspenseful films.",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "userId": 593,
+   "historyCount": 82,
+   "hiddenCount": 11,
+   "candidateCoverage": 0.3636,
+   "popular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "genrePopular": {
+    "hits": 0,
+    "precision": 0,
+    "recall": 0
+   },
+   "ok": false,
+   "error": "AI provider returned HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  }
+ ]
+}

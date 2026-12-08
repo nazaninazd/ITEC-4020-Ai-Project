@@ -1,103 +1,80 @@
+// public/js/auth.js
+// Used by register.html and login.html.
+// Sends the form to the server with fetch() and shows the answer without reloading the page.
+// After login, the token is kept in sessionStorage under "token" (the other pages read it from there).
 
-// REGISTRATION FORM
-const registerForm = document.getElementById("register-form");
+const registerForm = document.getElementById('register-form');
+const loginForm = document.getElementById('login-form');
 
+// Show a message under the form: red for errors, green for success
+function showMessage(element, text, isError) {
+  element.textContent = text;
+  element.style.color = isError ? '#e67b7b' : '#7bd88f';
+}
+
+// Send JSON to the server and return { ok, status, data }
+async function postJson(url, body) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => ({}));
+  return { ok: response.ok, status: response.status, data };
+}
+
+// REGISTER PAGE
 if (registerForm) {
-  registerForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+  const message = document.getElementById('register-message');
 
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirm-password").value;
-    const message = document.getElementById("register-message");
+  registerForm.addEventListener('submit', async (event) => {
+    event.preventDefault(); // stop the browser from reloading the page
 
-    if (password !== confirmPassword) {
-      message.textContent = "Passwords do not match.";
-      return;
-    }
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
 
-    message.textContent = "Creating your account...";
+    // Quick checks in the browser (the server checks again)
+    if (username.length < 3) return showMessage(message, 'Username must be at least 3 characters.', true);
+    if (password.length < 8) return showMessage(message, 'Password must be at least 8 characters.', true);
+    if (password !== confirmPassword) return showMessage(message, 'The two passwords do not match.', true);
 
     try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          username,
-          email,
-          password
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        message.textContent = data.error || "Registration failed.";
-        return;
+      const result = await postJson('/api/auth/register', { username, email, password });
+      if (!result.ok) {
+        return showMessage(message, result.data.error || 'Could not create the account.', true);
       }
-
-      message.textContent = "Account created! Redirecting to login...";
-
-      setTimeout(() => {
-        window.location.href = "/login.html";
-      }, 1500);
-
+      showMessage(message, 'Account created! Taking you to the login page...', false);
+      setTimeout(() => { window.location.href = '/login.html'; }, 1500);
     } catch (error) {
-      message.textContent = "Could not connect to the server.";
-      console.error(error);
+      showMessage(message, 'Could not connect to the server.', true);
     }
   });
 }
 
-
-// LOGIN FORM
-const loginForm = document.getElementById("login-form");
-
+// LOGIN PAGE
 if (loginForm) {
-  loginForm.addEventListener("submit", async function (event) {
+  const message = document.getElementById('login-message');
+
+  loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const message = document.getElementById("login-message");
-
-    message.textContent = "Logging in...";
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
 
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          email,
-          password
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        message.textContent = data.error || "Login failed.";
-        return;
+      const result = await postJson('/api/auth/login', { email, password });
+      if (!result.ok) {
+        return showMessage(message, result.data.error || 'Login failed.', true);
       }
-
-      // Save the login token for this browser session.
-      sessionStorage.setItem("token", data.token);
-      sessionStorage.setItem("username", data.user.username);
-
-      message.textContent = "Login successful! Redirecting...";
-
-      setTimeout(() => {
-        window.location.href = "/";
-      }, 1000);
-
+      // Keep the token for this browser tab; every protected request sends it
+      sessionStorage.setItem('token', result.data.token);
+      sessionStorage.setItem('username', result.data.user.username);
+      showMessage(message, 'Login successful!', false);
+      window.location.href = '/';
     } catch (error) {
-      message.textContent = "Could not connect to the server.";
-      console.error(error);
+      showMessage(message, 'Could not connect to the server.', true);
     }
   });
 }

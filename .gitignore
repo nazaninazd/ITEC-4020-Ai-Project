@@ -1,4 +1,17 @@
+# Packages: rebuilt with "npm install"
 node_modules/
-data/
-*.db
+
+# Secrets: never commit
 .env
+
+# Data: rebuilt with "node import.js" (see README)
+data/*.csv
+data/*.zip
+data/ml-latest-small/
+moviematch.db
+
+# App users' emails and password hashes: never commit
+users.db
+
+# Server logs
+logs/

@@ -1,305 +1,200 @@
-let userRatings = {};
+// public/js/main.js
+// Home page: search movies, show the most popular movies, rate a movie, add it to the watchlist.
+// Everything is loaded with fetch(), so the page never reloads.
+// The movie routes need a login, so the token from sessionStorage goes with every request.
 
-// Check whether the user is logged in.
 const token = sessionStorage.getItem('token');
 
-if (!token) {
-  window.location.href = '/login.html';
-}
-// Show the correct navigation buttons.
-document.getElementById('login-button').style.display = 'none';
-document.getElementById('signup-button').style.display = 'none';
-document.getElementById('logout-button').style.display = 'inline-block';
+const searchForm = document.getElementById('search-form');
+const searchBox = document.getElementById('search-box');
+const message = document.getElementById('message');
+const results = document.getElementById('results');
+const popularMovies = document.getElementById('popular-movies');
 
-// LOGOUT
-document.getElementById('logout-button').addEventListener('click', function () {
-  // Remove the saved login information.
-  sessionStorage.removeItem('token');
-  sessionStorage.removeItem('username');
+// The user's ratings: movie id -> stars, so the stars on each card show what they already gave
+const myRatings = new Map();
 
-  // Redirect to the login page.
-  window.location.href = '/login.html';
-});
-
-// Display movies on the homepage
-function showMovies(container, movies) {
-  container.innerHTML = '';
-
-  for (const movie of movies) {
-    const card = document.createElement('div');
-    card.className = 'movie-card';
-    card.dataset.movieId = movie.id;
-
-    // Create the movie poster area
-    const poster = document.createElement('div');
-    poster.className = 'poster';
-
-    const posterTitle = document.createElement('span');
-    posterTitle.textContent = movie.title;
-
-    poster.appendChild(posterTitle);
-
-    // Create the movie title and year
-    const title = document.createElement('h3');
-    title.textContent =
-      `${movie.title} (${movie.year ?? 'n/a'})`;
-
-    // Display movie genres
-    const genres = document.createElement('p');
-    genres.textContent = Array.isArray(movie.genres)
-      ? movie.genres.join(', ')
-      : movie.genres;
-
-card.appendChild(poster);
-card.appendChild(title);
-card.appendChild(genres);
-
-// Create the rating section.
-const ratingSection = document.createElement('div');
-ratingSection.className = 'rating-section';
-
-const ratingLabel = document.createElement('p');
-ratingLabel.textContent = 'Your Rating';
-
-const ratingStars = document.createElement('div');
-ratingStars.className = 'rating-stars';
-ratingStars.innerHTML = `
-  ${[1, 2, 3, 4, 5].map(star => `
-    <span class="star" data-rating="${star}">★</span>
-  `).join('')}
-`;
-
-ratingSection.appendChild(ratingLabel);
-ratingSection.appendChild(ratingStars);
-
-// Display previously saved rating.
-const savedRating = userRatings[movie.id];
-
-if (savedRating) {
-  ratingStars.querySelectorAll('.star').forEach(star => {
-    if (Number(star.dataset.rating) <= savedRating) {
-      star.classList.add('selected');
-    }
+// ---------- Navigation: show Login/Sign Up or Logout ----------
+function setUpNav() {
+  if (!token) return;
+  document.getElementById('login-button').style.display = 'none';
+  document.getElementById('signup-button').style.display = 'none';
+  const logout = document.getElementById('logout-button');
+  logout.style.display = 'inline-block';
+  logout.addEventListener('click', () => {
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('username');
+    window.location.href = '/';
   });
 }
 
-card.appendChild(ratingSection);
+// ---------- Talking to the server ----------
+// Sends a request with the login token. Returns the JSON answer, or throws an Error with the server's message.
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token,
+      ...(options.headers || {}),
+    },
+  });
+  const data = await response.json().catch(() => ({}));
 
-// Create the Add to Watchlist button.
-const watchlistButton = document.createElement('button');
-watchlistButton.className = 'watchlist-button';
-watchlistButton.textContent = '+ Add to Watchlist';
-
-card.appendChild(watchlistButton);
-// Save the movie to the user's watchlist.
-watchlistButton.addEventListener('click', async () => {
-  try {
-    const response = await fetch('/api/watchlist', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
-      },
-      body: JSON.stringify({
-        movieId: movie.id
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'Could not add movie.');
-    }
-
-    watchlistButton.textContent = '✓ Added to Watchlist';
-    alert('Movie added to your watchlist!');
-
-  } catch (error) {
-    alert(error.message);
+  if (response.status === 401) {
+    // Token missing or expired: log out and ask the user to log in again
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('username');
+    throw new Error('Your session has expired. Please log in again.');
   }
-});
+  if (!response.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
 
-// Handle star rating clicks.
-// Handle star rating clicks.
-ratingStars.addEventListener('click', async (event) => {
-  const selectedRating = Number(event.target.dataset.rating);
+// ---------- Building one movie card ----------
+function movieCard(movie) {
+  const card = document.createElement('div');
+  card.className = 'movie-card';
 
-  if (!selectedRating) return;
+  const poster = document.createElement('div');
+  poster.className = 'poster';
+  const posterTitle = document.createElement('span');
+  posterTitle.textContent = movie.title;
+  poster.appendChild(posterTitle);
 
-  // Update the star colors.
-  const stars = ratingStars.querySelectorAll('.star');
+  const title = document.createElement('h3');
+  title.textContent = `${movie.title} (${movie.year ?? 'n/a'})`;
 
-  stars.forEach(star => {
-    const starRating = Number(star.dataset.rating);
+  const genres = document.createElement('p');
+  genres.textContent = (movie.genres || []).join(', ');
 
-    if (starRating <= selectedRating) {
-      star.classList.add('selected');
-    } else {
-      star.classList.remove('selected');
-    }
-  });
+  card.append(poster, title, genres);
 
-  try {
-    const response = await fetch('/api/ratings', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
-      },
-      body: JSON.stringify({
-        movieId: movie.id,
-        rating: selectedRating
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'Could not save rating.');
-    }
-
-    alert('Rating saved successfully!');
-
-  } catch (error) {
-    alert(error.message);
+  // Popular movies come with how many MovieLens users rated them
+  if (movie.numRatings) {
+    const stats = document.createElement('p');
+    stats.textContent = `★ ${movie.avgRating} average · ${movie.numRatings} ratings`;
+    card.appendChild(stats);
   }
-});
 
-container.appendChild(card);
+  card.append(ratingSection(movie.id), watchlistButton(movie.id));
+  return card;
 }
-}
 
+// Five clickable stars. Clicking star number N saves a rating of N.
+function ratingSection(movieId) {
+  const section = document.createElement('div');
+  section.className = 'rating-section';
 
-// SEARCH FOR MOVIES
-document.getElementById('search-form')
-  .addEventListener('submit', async (event) => {
+  const label = document.createElement('p');
+  label.textContent = myRatings.has(movieId) ? 'Your rating:' : 'Rate this movie:';
 
-    event.preventDefault();
+  const stars = document.createElement('div');
+  stars.className = 'rating-stars';
 
-    const words =
-      document.getElementById('search-box').value.trim();
+  function paint(value) {
+    stars.querySelectorAll('.star').forEach((star, i) => {
+      star.classList.toggle('selected', i < value);
+    });
+  }
 
-    const message =
-      document.getElementById('message');
-
-    const results =
-      document.getElementById('results');
-
-    if (!words) {
-      message.textContent = 'Please enter a movie title.';
-      results.innerHTML = '';
-      return;
-    }
-
-    try {
-      const token = sessionStorage.getItem('token');
-      
-      const response = await fetch(
-        '/api/movies/search?q=' + encodeURIComponent(words),
-        {
-            headers: {
-                'Authorization': 'Bearer ' + token
-            }
-        }
-    );
-
-      const data = await response.json();
-      if (response.status === 401) {
-        sessionStorage.removeItem('token');
-        sessionStorage.removeItem('username');
-        window.location.href = '/login.html';
-        return;
-    }
-    
-    if (!response.ok) {
-        throw new Error(data.error || 'Search failed.');
-    }
-
-      message.textContent =
-        data.count === 0 ? 'No movies found.' : '';
-
-      showMovies(results, data.movies);
-
-    } catch (error) {
-      message.textContent = error.message;
-    }
-  });
-
-// LOAD THE USER'S SAVED RATINGS
-async function loadUserRatings() {
-  try {
-    const response = await fetch('/api/ratings', {
-      headers: {
-        'Authorization': 'Bearer ' + sessionStorage.getItem('token')
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement('span');
+    star.className = 'star';
+    star.textContent = '★';
+    star.title = `${i} star${i > 1 ? 's' : ''}`;
+    star.addEventListener('click', async () => {
+      try {
+        await api('/api/ratings', { method: 'POST', body: JSON.stringify({ movieId, rating: i }) });
+        myRatings.set(movieId, i);
+        paint(i);
+        label.textContent = 'Your rating: saved!';
+      } catch (error) {
+        label.textContent = error.message;
       }
     });
-
-    if (response.status === 401) {
-      sessionStorage.removeItem('token');
-      sessionStorage.removeItem('username');
-      window.location.href = '/login.html';
-      return;
-    }
-
-    if (!response.ok) {
-      throw new Error('Could not load your ratings.');
-    }
-
-    const ratings = await response.json();
-
-    userRatings = {};
-
-    ratings.forEach(item => {
-      userRatings[item.movie_id] = item.rating;
-    });
-
-  } catch (error) {
-    console.error(error);
+    stars.appendChild(star);
   }
+
+  paint(myRatings.get(movieId) || 0);
+  section.append(label, stars);
+  return section;
 }
 
-// LOAD MOST POPULAR MOVIES
-async function loadPopularMovies() {
+function watchlistButton(movieId) {
+  const button = document.createElement('button');
+  button.className = 'watchlist-button';
+  button.textContent = '+ Add to Watchlist';
+  button.addEventListener('click', async () => {
+    try {
+      await api('/api/watchlist', { method: 'POST', body: JSON.stringify({ movieId }) });
+      button.textContent = '✓ Added to Watchlist';
+      button.disabled = true;
+    } catch (error) {
+      button.textContent = error.message;
+    }
+  });
+  return button;
+}
 
-  const popular =
-    document.getElementById('popular-movies');
+function showMovies(container, movies) {
+  container.innerHTML = '';
+  for (const movie of movies) container.appendChild(movieCard(movie));
+}
+
+// ---------- Search ----------
+searchForm.addEventListener('submit', async (event) => {
+  event.preventDefault(); // stop the browser from reloading the page
+
+  const query = searchBox.value.trim();
+  results.innerHTML = '';
+
+  if (!token) {
+    message.textContent = 'Please log in to search for movies.';
+    return;
+  }
+  if (!query) {
+    message.textContent = 'Type a movie title to search.';
+    return;
+  }
+
+  message.textContent = 'Searching...';
+  try {
+    const data = await api(`/api/movies/search?q=${encodeURIComponent(query)}&limit=20`);
+    message.textContent = data.count === 0 ? `No movies found for "${query}".` : '';
+    showMovies(results, data.movies);
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+// ---------- Page start ----------
+async function start() {
+  setUpNav();
+
+  if (!token) {
+    popularMovies.innerHTML = '';
+    const note = document.createElement('p');
+    note.className = 'message';
+    note.innerHTML = '<a href="/login.html">Log in</a> or <a href="/register.html">sign up</a> to browse and rate movies.';
+    popularMovies.appendChild(note);
+    return;
+  }
 
   try {
-    const token = sessionStorage.getItem('token');
-    const response = await fetch(
-        '/api/movies/popular?limit=10',
-        {
-            headers: {
-                'Authorization': 'Bearer ' + token
-            }
-        }
-    );
-    
-    if (response.status === 401) {
-        sessionStorage.removeItem('token');
-        sessionStorage.removeItem('username');
-        window.location.href = '/login.html';
-        return;
-    }
-    
-    if (!response.ok) {
-        throw new Error('Could not load popular movies.');
-    }
+    // Load the user's own ratings first, so the stars show them
+    const ratings = await api('/api/ratings');
+    for (const r of ratings) myRatings.set(r.movie_id, r.rating);
 
-    const data = await response.json();
-
-    showMovies(popular, data.movies);
-
+    const data = await api('/api/movies/popular?limit=10');
+    showMovies(popularMovies, data.movies);
   } catch (error) {
-    popular.textContent = error.message;
+    popularMovies.innerHTML = '';
+    const note = document.createElement('p');
+    note.className = 'message';
+    note.textContent = error.message;
+    popularMovies.appendChild(note);
   }
 }
 
-
-// Load saved ratings first, then load popular movies.
-async function initializePage() {
-  await loadUserRatings();
-  await loadPopularMovies();
-}
-
-initializePage();
+start();

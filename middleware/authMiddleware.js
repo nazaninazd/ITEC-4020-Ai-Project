@@ -2,7 +2,7 @@
 const jwt = require('jsonwebtoken');
 
 // Use the same secret used when creating login tokens.
-const JWT_SECRET = process.env.JWT_SECRET || 'moviematch-development-secret-change-this';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 function authMiddleware(req, res, next) {
   // Get the token from the request headers.

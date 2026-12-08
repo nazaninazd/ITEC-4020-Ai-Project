@@ -13,13 +13,17 @@ console.log("AUTH ROUTES FILE LOADED");
 
 // Temporary development secret.
 // We will move this into an environment variable before deployment.
-const JWT_SECRET = process.env.JWT_SECRET || 'moviematch-development-secret-change-this';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // REGISTER
 router.post('/register', async (req, res, next) => {
     console.log("REGISTER ROUTE REACHED");
   try {
-    const { username, email, password } = req.body;
+    const { username, email, password } = req.body || {};
+
+    if ([username, email, password].some((v) => v !== undefined && typeof v !== 'string')) {
+      return res.status(400).json({ error: 'Username, email and password must be text.' });
+    }
 
     // Check that all fields are provided.
     if (!username || !email || !password) {
@@ -74,7 +78,11 @@ router.post('/register', async (req, res, next) => {
 // LOGIN
 router.post('/login', async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+
+    if ([email, password].some((v) => v !== undefined && typeof v !== 'string')) {
+      return res.status(400).json({ error: 'Email and password must be text.' });
+    }
 
     if (!email || !password) {
       return res.status(400).json({

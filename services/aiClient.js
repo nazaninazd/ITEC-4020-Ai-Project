@@ -27,6 +27,8 @@ function getConfig() {
     provider,
     apiKey,
     model: process.env.AI_MODEL || info.defaultModel,
+    // Any OpenAI-compatible service works: OpenAI (default), Google Gemini, Groq, Ollama...
+    baseUrl: (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, ''),
     timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 30000,
     maxOutputTokens: Number(process.env.AI_MAX_OUTPUT_TOKENS) || 4000,
     temperature: process.env.AI_TEMPERATURE === undefined || process.env.AI_TEMPERATURE === ''
@@ -70,7 +72,7 @@ async function callOpenAI(cfg, system, user) {
     max_completion_tokens: cfg.maxOutputTokens,
   };
   if (cfg.temperature !== undefined) body.temperature = cfg.temperature;
-  const data = await postJson('https://api.openai.com/v1/chat/completions',
+  const data = await postJson(`${cfg.baseUrl}/chat/completions`,
     { Authorization: `Bearer ${cfg.apiKey}` }, body, cfg.timeoutMs);
   return {
     text: data.choices?.[0]?.message?.content ?? '',

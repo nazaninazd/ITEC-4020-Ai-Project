@@ -7,15 +7,20 @@ const {
   getWatchlistByUser,
   removeFromWatchlist
 } = require('../repositories/userRepository');
+const { getMovieById } = require('../repositories/movieRepository');
 
 // ADD A MOVIE TO THE WATCHLIST
 router.post('/', (req, res) => {
   try {
     const userId = req.user.id;
-    const { movieId } = req.body;
+    const { movieId } = req.body || {};
 
     if (!Number.isInteger(Number(movieId)) || Number(movieId) <= 0) {
       return res.status(400).json({ error: 'Valid movie ID is required' });
+    }
+
+    if (!getMovieById(Number(movieId))) {
+      return res.status(404).json({ error: 'Movie not found' });
     }
 
     addToWatchlist({

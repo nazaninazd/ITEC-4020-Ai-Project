@@ -1,9 +1,9 @@
 // server.js
-// Starts the web server: serves the pages in /public and the movie routes under /api/movies.
+// Starts the web server: serves the pages in /public and all the /api routes.
 // Run it with:  node server.js   then open http://localhost:3000
 
-// Load secrets (API key, JWT secret) from the .env file into process.env. .env is never committed.
-require('dotenv').config({ quiet: true });
+// Load the settings in .env (API key, JWT secret, AI provider) before anything else uses them
+require('dotenv').config({ quiet: true, path: require('path').join(__dirname, '.env') });
 
 const fs = require('fs');
 const path = require('path');
@@ -14,13 +14,18 @@ if (!fs.existsSync(path.join(__dirname, 'moviematch.db'))) {
   process.exit(1);
 }
 
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set in .env. Add it and start the server again.');
+  process.exit(1);
+}
+
 const movieRoutes = require('./routes/movies');
 const authRoutes = require('./routes/auth');
 const ratingsRoutes = require('./routes/ratings');
-const authMiddleware = require('./middleware/authMiddleware');
 const watchlistRoutes = require('./routes/watchlist');
 const recommendationRoutes = require('./routes/recommendations');
 const evaluationRoutes = require('./routes/evaluation');
+const authMiddleware = require('./middleware/authMiddleware');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,13 +42,12 @@ app.get('/api/hello', (req, res) => {
   res.json({ message: 'MovieMatch server is running' });
 });
 
-console.log('Registering ratings route');
-
-app.use('/api/movies', authMiddleware, movieRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/movies', authMiddleware, movieRoutes);
 app.use('/api/ratings', authMiddleware, ratingsRoutes);
 app.use('/api/watchlist', authMiddleware, watchlistRoutes);
 app.use('/api/recommendations', authMiddleware, recommendationRoutes);
+// Public, so the Evaluation page opens without logging in
 app.use('/api/evaluation', evaluationRoutes);
 
 // Any other /api address does not exist
@@ -54,6 +58,8 @@ app.use('/api', (req, res) => {
 // If something breaks inside a route, answer with 500 instead of crashing
 app.use((err, req, res, next) => {
   console.error(err);
+  // Bad JSON sent by the browser is the client's mistake: 400, not 500
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'The request body is not valid JSON' });
   res.status(500).json({ error: 'Something went wrong on the server' });
 });
 
