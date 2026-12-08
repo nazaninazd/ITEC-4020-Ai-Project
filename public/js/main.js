@@ -168,11 +168,52 @@ searchForm.addEventListener('submit', async (event) => {
   }
 });
 
+// ---------- Browse by genre (GET /api/movies?genre=...&page=...) ----------
+const browseSection = document.getElementById('browse');
+const genreSelect = document.getElementById('genre-select');
+const browseMovies = document.getElementById('browse-movies');
+const pageInfo = document.getElementById('page-info');
+const prevPage = document.getElementById('prev-page');
+const nextPage = document.getElementById('next-page');
+const PAGE_SIZE = 12;
+let browsePage = 1;
+
+async function loadBrowse() {
+  const genre = genreSelect.value;
+  const query = `page=${browsePage}&limit=${PAGE_SIZE}` + (genre ? `&genre=${encodeURIComponent(genre)}` : '');
+  try {
+    const data = await api('/api/movies?' + query);
+    showMovies(browseMovies, data.movies);
+    const pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+    pageInfo.textContent = `Page ${data.page} of ${pages} · ${data.total} movies`;
+    prevPage.disabled = data.page <= 1;
+    nextPage.disabled = data.page >= pages;
+  } catch (error) {
+    browseMovies.innerHTML = '';
+    pageInfo.textContent = error.message;
+  }
+}
+
+async function setUpBrowse() {
+  const data = await api('/api/movies/genres');
+  for (const name of data.genres) {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    genreSelect.appendChild(option);
+  }
+  genreSelect.addEventListener('change', () => { browsePage = 1; loadBrowse(); });
+  prevPage.addEventListener('click', () => { browsePage--; loadBrowse(); });
+  nextPage.addEventListener('click', () => { browsePage++; loadBrowse(); });
+  await loadBrowse();
+}
+
 // ---------- Page start ----------
 async function start() {
   setUpNav();
 
   if (!token) {
+    browseSection.hidden = true;
     popularMovies.innerHTML = '';
     const note = document.createElement('p');
     note.className = 'message';
@@ -188,6 +229,7 @@ async function start() {
 
     const data = await api('/api/movies/popular?limit=10');
     showMovies(popularMovies, data.movies);
+    await setUpBrowse();
   } catch (error) {
     popularMovies.innerHTML = '';
     const note = document.createElement('p');

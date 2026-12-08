@@ -65,13 +65,31 @@
   <section class="section" id="popular">
     <div class="section-heading">
       <h2>★ Most Popular</h2>
-      <a href="#popular">Explore movies →</a>
+      <a href="#browse">Explore movies →</a>
     </div>
 
     <div id="popular-movies" class="movie-grid">
       <p>Loading movies...</p>
     </div>
 
+  </section>
+
+  <!-- BROWSE BY GENRE -->
+  <section class="section" id="browse">
+    <div class="section-heading">
+      <h2>Browse by Genre</h2>
+      <select id="genre-select" class="genre-select" aria-label="Genre">
+        <option value="">All genres</option>
+      </select>
+    </div>
+
+    <div id="browse-movies" class="movie-grid"></div>
+
+    <div class="pager">
+      <button id="prev-page" class="btn login" type="button">← Previous</button>
+      <span id="page-info"></span>
+      <button id="next-page" class="btn login" type="button">Next →</button>
+    </div>
   </section>
 
   <footer>

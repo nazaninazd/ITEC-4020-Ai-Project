@@ -21,10 +21,13 @@ npm install --no-audit --no-fund 2>&1 | grep -v EBADENGINE | tail -1
 [ -d node_modules/better-sqlite3 ] || { echo 'FAILED: npm install'; exit 1; }
 
 echo "=== 4/7 MovieLens database"
-if [ ! -f moviematch.db ]; then
+MOVIES=$(node -e "try{console.log(new (require('better-sqlite3'))('moviematch.db',{readonly:true}).prepare('SELECT COUNT(*) n FROM movies').get().n)}catch{console.log(0)}")
+if [ "$MOVIES" != "9742" ]; then
   cd data
-  curl -sO https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
-  unzip -oq ml-latest-small.zip && cp ml-latest-small/movies.csv ml-latest-small/ratings.csv .
+  # files.grouplens.org has a broken certificate chain, so -k is needed; the sha256 check below
+  # makes sure we still got exactly the right files
+  [ -f movies.csv ] && [ -f ratings.csv ] || { curl -skLO https://files.grouplens.org/datasets/movielens/ml-latest-small.zip && unzip -oq ml-latest-small.zip && cp ml-latest-small/movies.csv ml-latest-small/ratings.csv .; }
+  printf '5a5f32dd9bb3797b8e728a1b98958789d2b13f294a69fdfbc5727f8a9611aa07  movies.csv\naa289ca83157595d0df6aea1be6a4ded676ddc4385472e8313a8ed9805352646  ratings.csv\n' | sha256sum -c || { echo 'FAILED: MovieLens files are missing or wrong'; exit 1; }
   cd ..
   node import.js || { echo 'FAILED: building the database'; exit 1; }
 fi
@@ -53,7 +56,7 @@ fi
 echo "=== 6/7 Keep the app running (pm2)"
 npm install -g pm2 --no-audit --no-fund >/dev/null 2>&1
 pm2 delete moviematch >/dev/null 2>&1 || true
-pm2 start server.js --name moviematch >/dev/null
+pm2 start server.js --name moviematch >/dev/null || { echo 'FAILED: starting the app'; exit 1; }
 pm2 save >/dev/null
 sudo env PATH="$PATH" "$(which pm2)" startup systemd -u "$USER" --hp "$HOME" >/dev/null
 
