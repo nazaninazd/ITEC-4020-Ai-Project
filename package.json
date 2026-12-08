@@ -1,19 +1,26 @@
 {
-  "name": "moviematch-part1",
+  "name": "moviematch",
   "version": "1.0.0",
-  "description": "MovieMatch Part 1: MovieLens data, movie database and movie routes",
+  "description": "MovieMatch: movie search, ratings, watchlist and AI recommendations (MovieLens + SQLite + Express)",
   "main": "server.js",
   "scripts": {
     "import": "node import.js",
     "check": "node check.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "eval:testset": "node eval/buildTestSet.js",
+    "eval": "node eval/runEval.js",
+    "eval:quick": "node eval/runEval.js 5"
   },
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

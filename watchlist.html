@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMatch | My Watchlist</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="/" class="logo">Movie<span>Match</span></a>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/my-ratings.html">My Ratings</a>
+      <a href="/watchlist.html">My Watchlist</a>
+      <a href="/recommendations.html">Recommendations</a>
+      <a href="/evaluation.html">Evaluation</a>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="/login.html" class="btn login" id="login-button">Login</a>
+      <a href="/register.html" class="btn signup" id="signup-button">Sign Up</a>
+      <button class="btn signup" id="logout-button" style="display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- WATCHLIST SECTION -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>My Watchlist</h2>
+      <p>Movies you want to watch later.</p>
+    </div>
+
+    <div id="watchlist-movies" class="movie-grid">
+      <p>Loading your watchlist...</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 MovieMatch. Discover movies you'll love.
+  </footer>
+
+  <script src="js/watchlist.js"></script>
+</body>
+</html>

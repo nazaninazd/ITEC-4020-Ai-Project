@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMatch | Find Your Next Favourite Movie</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="/" class="logo">Movie<span>Match</span></a>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/my-ratings.html">My Ratings</a>
+      <a href="/watchlist.html">My Watchlist</a>
+      <a href="/recommendations.html">Recommendations</a>
+      <a href="/evaluation.html">Evaluation</a>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="/login.html" class="btn login" id="login-button">Login</a>
+      
+      <a href="/register.html" class="btn signup" id="signup-button">Sign Up</a>
+      
+      <button class="btn signup" id="logout-button" style="display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Movie<span>Match</span></h1>
+      <h2>Find your next favourite movie.</h2>
+      <p>Search, rate, and discover movies you'll love!</p>
+
+      <form id="search-form" class="search-form">
+        <input
+          id="search-box"
+          type="text"
+          placeholder="Search for a movie..."
+          autocomplete="off"
+        >
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SEARCH RESULTS -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Search Results</h2>
+    </div>
+
+    <p id="message" class="message"></p>
+    <div id="results" class="movie-grid"></div>
+  </section>
+
+  <!-- MOST POPULAR -->
+  <section class="section" id="popular">
+    <div class="section-heading">
+      <h2>★ Most Popular</h2>
+      <a href="#popular">Explore movies →</a>
+    </div>
+
+    <div id="popular-movies" class="movie-grid">
+      <p>Loading movies...</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 MovieMatch. Discover movies you'll love.
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

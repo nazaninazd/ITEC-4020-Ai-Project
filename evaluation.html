@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMatch | AI Evaluation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ai.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Movie<span>Match</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/my-ratings.html">My Ratings</a>
+      <a href="/watchlist.html">My Watchlist</a>
+      <a href="/recommendations.html">Recommendations</a>
+      <a href="/evaluation.html">Evaluation</a>
+    </div>
+    <div class="nav-buttons"></div>
+  </nav>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>How good are the AI recommendations?</h2>
+        <p id="eval-subtitle" class="ai-subtitle">Loading results…</p>
+      </div>
+    </div>
+
+    <p id="eval-notice" class="ai-notice" hidden></p>
+
+    <div id="eval-content" hidden>
+      <div id="eval-cards" class="eval-cards"></div>
+
+      <h3>Results by method (test set: <span id="eval-size"></span>)</h3>
+      <table class="eval-table" id="eval-table">
+        <thead>
+          <tr><th>Method</th><th>Precision@10</th><th>Recall@10</th><th>Total hits</th><th>Users with ≥1 hit</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="eval-chart-box"><canvas id="metrics-chart"></canvas></div>
+      <div class="eval-chart-box"><canvas id="latency-chart"></canvas></div>
+
+      <h3>Wrong answers we found</h3>
+      <div id="eval-hallucinations"></div>
+      <div id="eval-misses"></div>
+      <div id="eval-hit"></div>
+
+      <h3>How we tested</h3>
+      <ul class="eval-method" id="eval-method"></ul>
+    </div>
+  </section>
+
+  <footer>© 2026 MovieMatch. Discover movies you'll love.</footer>
+
+  <script src="js/evaluation.js"></script>
+</body>
+</html>

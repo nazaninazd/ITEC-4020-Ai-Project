@@ -1,6 +1,8 @@
-# MovieMatch – Part 1: Movie Data & Movie Functions
+# MovieMatch
 
-MovieLens data in a SQLite database, plus the server routes for the movie list, genre filter, search and popular movies.
+A client-server movie website: search the MovieLens movies, rate them, keep a watchlist, and get AI recommendations that explain each pick. An Evaluation page measures how good those recommendations are.
+
+Stack: Node.js + Express, SQLite (better-sqlite3), OpenAI or Anthropic API, deployed on AWS EC2.
 
 ## Run it
 
@@ -18,11 +20,15 @@ MovieLens data in a SQLite database, plus the server routes for the movie list, 
    ```
    node check.js
    ```
-5. Start the server:
+5. Create your `.env` file and fill it in (JWT secret, AI provider, API key, prices):
    ```
-   node server.js
+   cp .env.example .env
    ```
-   Open http://localhost:3000 for the Checkpoint 1 test page (search + most popular).
+6. Start the server:
+   ```
+   npm start
+   ```
+   Open http://localhost:3000, register, log in, and rate at least 3 movies. Then open **Recommendations**.
 
 ## Files
 
@@ -30,100 +36,65 @@ MovieLens data in a SQLite database, plus the server routes for the movie list, 
 |---|---|
 | `import.js` | Loads MovieLens into `moviematch.db` (tables `movies` and `ratings`) |
 | `check.js` | Prints counts, top movies, a sample search |
-| `repositories/movieRepository.js` | Data layer: all movie database queries |
-| `routes/movies.js` | Movie routes: checks the request, calls the data layer, returns JSON |
-| `server.js` | Starts the Express server |
-| `public/index.html` | Simple test page (browser → server → database) |
+| `server.js` | Starts the Express server and mounts every route |
+| `middleware/authMiddleware.js` | Checks the login token on protected routes |
+| `repositories/movieRepository.js` | Data layer: movie queries |
+| `repositories/userRepository.js` | Data layer: users, ratings and watchlist in `users.db` |
+| `repositories/recommendationRepository.js` | Data layer for the AI: user ratings with titles, candidate movies, popularity |
+| `services/aiClient.js` | Calls OpenAI or Anthropic; measures latency and tokens; works out cost |
+| `services/recommender.js` | Builds the prompt, checks the model's answer against the database |
+| `routes/movies.js`, `auth.js`, `ratings.js`, `watchlist.js` | Movie, login, rating and watchlist routes |
+| `routes/recommendations.js` | AI recommendation route |
+| `routes/evaluation.js` | Serves the evaluation results |
+| `eval/buildTestSet.js` | Builds the labelled test set `eval/testset.json` |
+| `eval/runEval.js` | Runs the test set, writes `eval/results.json` and `eval/results.csv` |
+| `public/` | Pages: home, login, register, my ratings, watchlist, recommendations, evaluation |
 
-## Routes (for the pages and the other parts)
+## Routes
 
-| Route | Returns | Errors |
-|---|---|---|
-| `GET /api/hello` | `{ message }` – server is up | |
-| `GET /api/movies?genre=Comedy&page=1&limit=20` | `{ page, limit, total, movies }` | 400 unknown genre, bad page/limit |
-| `GET /api/movies/search?q=toy&limit=20` | `{ query, count, movies }` | 400 missing or too-long `q`, bad limit |
-| `GET /api/movies/popular?limit=10` | `{ movies }` with `numRatings`, `avgRating` | 400 bad limit |
-| `GET /api/movies/genres` | `{ genres }` | |
-| `GET /api/movies/:id` | one movie with `numRatings`, `avgRating` | 400 bad id, 404 not found |
+| Route | Login | Returns | Errors |
+|---|---|---|---|
+| `GET /api/hello` | no | `{ message }` – server is up | |
+| `POST /api/auth/register` | no | new user | 400 missing/short fields, 409 email taken |
+| `POST /api/auth/login` | no | `{ token, user }` | 400 missing fields, 401 wrong email/password |
+| `GET /api/movies?genre=Comedy&page=1&limit=20` | yes | `{ page, limit, total, movies }` | 400 unknown genre, bad page/limit |
+| `GET /api/movies/search?q=toy&limit=20` | yes | `{ query, count, movies }` | 400 missing or too-long `q`, bad limit |
+| `GET /api/movies/popular?limit=10` | yes | `{ movies }` with `numRatings`, `avgRating` | 400 bad limit |
+| `GET /api/movies/genres` | yes | `{ genres }` | |
+| `GET /api/movies/:id` | yes | one movie with `numRatings`, `avgRating` | 400 bad id, 404 not found |
+| `GET/POST /api/ratings` | yes | the user's ratings / save a rating | 400 bad movie id or rating |
+| `GET/POST /api/watchlist`, `DELETE /api/watchlist/:movieId` | yes | the user's watchlist | 400 bad movie id |
+| `GET /api/recommendations?limit=10` | yes | `{ source: "ai", recommendations: [{ id, title, year, genres, reason, source }] }` | 400 bad limit or fewer than 3 ratings, 502 AI failed, 503 AI not configured (both include popular movies as a fallback) |
+| `GET /api/evaluation` | no | the latest evaluation results | 404 evaluation not run yet |
 
-A movie looks like: `{ "id": 1, "title": "Toy Story", "year": 1995, "genres": ["Adventure", "Comedy"] }`
+## AI recommendations
 
-`limit` is 1–50. MovieLens users have ids 1–610.
+1. The server reads the user's ratings from `users.db` and adds titles and genres from `moviematch.db`.
+2. It builds a **candidate list** from our database: the 80 most-rated MovieLens movies in the user's three favourite genres that the user has not rated or added to their watchlist.
+3. It sends the user's liked and disliked movies plus the candidate list to the model, and asks for 10 picks as JSON: `{ movieId, title, reason }`.
+4. Every pick is checked against the database. A pick is rejected and counted as a **hallucination** if its id is not in the database or not in the candidate list, or its title does not match the id (titles are compared after ignoring case, accents, the year and a moved "The", and alternate names in brackets count, so "Se7en" matches "Seven (a.k.a. Se7en)" but "Toy Story 2" does not match "Toy Story"). Duplicates and already-rated movies are rejected too.
+5. If fewer than 10 picks survive, the page is topped up with popular movies in the user's genres (marked "Popular", not "AI pick"). If the AI fails, the route answers 502/503 and the page shows popular movies.
 
-## Tables
+Every AI call is logged to `logs/ai-calls.jsonl` with its latency, tokens and cost.
 
-| Table | Columns |
-|---|---|
-| movies | movie_id, title, year, genres (e.g. `Adventure\|Comedy`) |
-| ratings | user_id, movie_id, rating (0.5–5), rated_at |
+The API key is read from `.env` (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`) and is never in the code or on GitHub.
+
+## Evaluation
+
+```
+npm run eval:testset   # builds eval/testset.json (60 users, done once)
+npm run eval:quick     # first 5 users only: a cheap check that the key and model work
+npm run eval           # all 60 users -> eval/results.json and eval/results.csv
+```
+
+Then open **/evaluation.html**.
+
+- **Test set**: 60 MovieLens users with 40–400 ratings. Each user's ratings are sorted by time; the oldest 80% are shown to the model, and the movies rated 4+ in the newest 20% are hidden **labels**.
+- **Metrics**: Precision@10, Recall@10, hallucination rate, latency (mean / median / 95th percentile), tokens and cost per 100 requests.
+- **Baselines** (no AI): "Most popular overall" and "Popular in your genres" (the first 10 candidates). This shows whether the AI adds anything over simple ranking.
+- `AI_PROVIDER=mock` runs the whole pipeline without an API key, for testing only. Its numbers are not real and the Evaluation page says so.
 
 ## Notes
 
-- The dataset and `moviematch.db` are not uploaded to GitHub (see `.gitignore`). Anyone can rebuild them with the steps above.
+- The dataset, `moviematch.db`, `users.db`, `.env`, `logs/` and `node_modules/` are not uploaded to GitHub (see `.gitignore`).
 - Dataset: MovieLens ml-latest-small, GroupLens Research, https://grouplens.org/datasets/movielens/
-
-# MovieMatch – Part 2: User Authentication & Personal Movie Features
-
-User authentication and personalized movie features, allowing users to create accounts, log in, rate movies and manage their own watchlists. User account information and personalized movie activity are stored separately from the original MovieLens database.
-
-## Features
-
-- **User Registration:** Allows new users to create an account.
-- **User Login:** Allows registered users to log in to their accounts.
-- **Authentication:** Uses authentication middleware to protect features that require a logged-in user.
-- **Movie Ratings:** Allows users to rate movies and view their previously rated movies on the My Ratings page.
-- **Personal Watchlist:** Allows users to add movies to their watchlist, view saved movies and remove movies they no longer want.
-
-## Run it
-
-Part 2 uses the same setup as Part 1.
-
-1. Install the packages:
-   ```
-   npm install
-   ```
-2. Make sure the MovieLens dataset is in the `data` folder and build the movie database if it has not already been created:
-   ```
-   node import.js
-   ```
-3. Start the server:
-   ```
-   node server.js
-   ```
-4. Open http://localhost:3000 in your browser.
-5. Register a new account or log in with an existing account to access the personalized features.
-
-The `users.db` database is created automatically when the user repository is initialized.
-
-## Files
-
-| File | What it does |
-|---|---|
-| `repositories/userRepository.js` | Data layer for user accounts and personalized movie data |
-| `middleware/authMiddleware.js` | Checks whether a user is authenticated before allowing access to protected routes |
-| `routes/auth.js` | Handles user registration and login |
-| `routes/ratings.js` | Handles saving and retrieving user movie ratings |
-| `routes/watchlist.js` | Handles adding, retrieving and removing movies from a user's watchlist |
-| `public/login.html` | User login page |
-| `public/register.html` | User registration page |
-| `public/my-ratings.html` | Displays movies rated by the logged-in user |
-| `public/watchlist.html` | Displays the logged-in user's personal watchlist |
-| `public/css/auth.css` | Styling for authentication pages |
-| `public/css/style.css` | Main website styling |
-| `public/js/auth.js` | Handles frontend login and registration |
-| `public/js/my-ratings.js` | Handles displaying user ratings |
-| `public/js/watchlist.js` | Handles watchlist interactions |
-
-## Database
-
-| Database | Purpose |
-|---|---|
-| `moviematch.db` | Stores the MovieLens movie and rating dataset |
-| `users.db` | Stores registered user accounts and personalized movie data |
-
-## Notes
-
-- Each user's ratings and watchlist are associated with their own account.
-- Authentication is required to access personalized features.
-- `users.db` is not uploaded to GitHub (see `.gitignore`). It is created automatically when the application runs.
-- Users need to register their own accounts when setting up the project locally.
